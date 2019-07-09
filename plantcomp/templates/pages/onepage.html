@@ -1,48 +1,61 @@
 {% extends 'layout.html' %}
 
 
-{% block content %}
-    <img src="{{ url_for('static', filename='images/ugent.svg') }}" class="float-right wx-80 ml-4">
-    <h1>{{ evan.name }}</h1>
-    <h3>{{ evan.full_name }}<br>{{ evan.city }}, {{ evan.country.name }}</h3>
+{% block scripts %}
+    <script>$('body').scrollspy({target: '#main-nav', offset: 50});</script>
+{% endblock %}
 
-    <nav class="navbar navbar-expand-lg navbar-light bg-light mt-4 mb-5">
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav">
-                <li class="nav-item active">
-                    <a class="nav-link" href="#">Home <span class="sr-only">(current)</span></a>
+{% block content %}
+    <div class="d-none d-md-block float-right mt-3">
+        <a href="https://www.ugent.be/ea/elis/en" class="d-inline-block" target="_blank">
+            <img src="{{ url_for('static', filename='images/ugent.svg') }}" class="float-right wx-64 ml-4">
+        </a>
+        <a href="https://www.ilvo.vlaanderen.be/" class="d-inline-block" target="_blank">
+            <img src="{{ url_for('static', filename='images/ilvo.png') }}" class="float-right wx-80 ml-4">
+        </a>
+    </div>
+    <a href=".">
+        <img src="{{ url_for('static', filename='images/plantcomp.svg') }}" class="logo mb-3">
+    </a>
+    <h1 class="d-none">{{ event.name }}</h1>
+    <h4 class="subheader">{{ event.full_name }}<br>
+        <strong>{{ event.dates_display }}, {{ event.city }}, {{ event.country.name }}</strong></h4>
+
+    <div class="sticky-top bg-white mt-4 mb-5 pb-2">
+        <nav class="navbar navbar-expand-lg navbar-light">
+            <a class="navbar-brand" href="">PlantComp</a>
+            <ul id="main-nav" class="nav">
+                <li class="nav-item">
+                    <a class="nav-link" href="#abstracts">Abstract submission</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#">Abstract submission</a>
+                    <a class="nav-link" href="#program">Program</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#">Program</a>
+                    <a class="nav-link" href="#speakers">Speakers</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#">Organizers</a>
+                    <a class="nav-link" href="#organizers">Organizers</a>
                 </li>
             </ul>
-        </div>
-        {% if not evan.is_open_for_registration %}
-            <form class="form-inline">
-                <a href="{{ evan.href_registration }}" class="btn btn-sm btn-primary my-2 my-sm-0"  target="_blank">Register for the workshop</a>
+            <form class="d-none d-md-inline-block form-inline ml-auto">
+                {% if event.is_open_for_registration %}
+                    <a href="{{ event.href_registration }}" class="btn btn-sm btn-success my-2 my-sm-0" target="_blank">Register for the workshop <i class="material-icons ml-1">launch</i></a>
+                {% else %}
+                    <a href="#abstracts" class="btn btn-sm btn-success my-2 my-sm-0">Submit an extended abstract <i class="material-icons ml-1">expand_more</i></a>
+                {% endif %}
             </form>
-        {% else %}
-            <small class="badge badge-warning float-right">Not open yet, accepted abstracts will get priority</small>
-        {% endif %}
-    </nav>
+        </nav>
+    </div>
 
     <div class="row">
         <div class="col-12 col-md-6 pr-md-5 mb-4">
-            <div class="marked">{{ evan.presentation | marked | safe }}</div>
+            <div class="marked">{{ event.presentation | marked | safe }}</div>
         </div>
         <div class="col-12 col-md-6">
             <h5 class="mb-3"><span class="badge badge-primary"><i class="material-icons">edit</i></span> Registration fees</h5>
-            <p class="text-sm text-secondary">The fee includes food, drinks and access to the workshop as well the conference dinner. In order to qualify as a student a copy of your student card must be provided upon registration.</p>
-            <div class="row mb-4 text-smr">
+            <div class="text-sm text-secondary">{{ contents['fees.intro'].value | marked | safe }}</div>
+            <div class="row mb-5 text-smr">
                 <div class="col">
                     <div class="bg-light p-3">
                         <h6 class="text-primary">Early bird</h6>
@@ -60,102 +73,210 @@
             </div>
             <h5 class="mb-3"><span class="badge badge-primary"><i class="material-icons">done_outline</i></span> Important dates</h5>
             <ul class="list-unstyled text-smr bg-light p-3">
-            {% for date in evan.dates %}
+            {% for date in event.dates %}
                 <li><strong>{{ date.date_display }}</strong>: {{ date.note }}</li>
             {% endfor %}
             </ul>
         </div>
     </div>
 
+    <div id="abstracts"></div>
     <hr class="my-5">
     <h5 class="my-4"><span class="badge badge-primary"><i class="material-icons">send</i></span> Abstract submission</h5>
-    <p>We welcome the submission of extended abstracts (should not exceed 4 pages) reporting studies that provide insight into plants’ functions, and their interactions with the environment, reports on plant sensors with novel ways to observe the plant's state as well mathematical and data driven models of plant processes and behaviours.</p>
-    <p>Your extended abstract should be in English and has to be submitted in pdf format. The <FORMAT> has to be followed … TEMPLATE WORD / TEMPLATE LATEX</p>
-
-    <hr class="my-5">
-    <h5 class="my-4"><span class="badge badge-primary"><i class="material-icons">view_week</i></span> Tentative program</h5>
-    <p class="text-sm text-secondary pb-3">Participants will be able to subscribe to two introductory workshops on various topics within the scope of plant sensing and computing. In relation to the interdisciplinary setup of this event, participants are encouraged to participate in workshops outside their domain.<p>
     <div class="row">
         <div class="col-12 col-md-6 pr-md-5 mb-4">
-            <strong>Day 1</strong><br>
-            9u00: registration<br>
-            9u45: welcome<br>
-            10u00: keynote 1 & 2<br>
-            11u30: coffee break<br>
-            12u00: flash presentations ½<br>
-            12u30: lunch & posters<br>
-            14u30: workshop A & B with coffee break<br>
-            18u00: walking tour in Gent<br>
-            19u30: conference diner
+            {{ contents['abstracts.intro'].value | marked | safe }}
         </div>
-        <div class="col-12 col-md-6 mb-4">
-            <strong>Day 2</strong><br>
-            9:00: keynote 3<br>
-            10:00: flash presentations ¼<br>
-            10:30: coffee break<br>
-            11u00: keynote 4<br>
-            12u00: flash presentations ¼<br>
-            12u30: lunch & posters<br>
-            14u30: workshops C & D with coffee break 17u00: closing session<br>
-            18u00: goodbye
+        <div class="col-12 col-md-6">
+            <img src="{{ url_for('static', filename='images/easychair.svg') }}" class="float-right wx-96 ml-3 mb-3">
+            {{ contents['abstracts.easychair_cta'].value | marked | safe }}
+            <div class="text-sm text-secondary">{{ contents['abstracts.easychair_account'].value | marked | safe }}</div>
         </div>
     </div>
 
+    <div id="program"></div>
+    <hr class="my-5">
+    <h5 class="my-4"><span class="badge badge-primary"><i class="material-icons">view_week</i></span> Tentative program</h5>
+    <div class="text-sm text-secondary pb-3">{{ contents['program.intro'].value | marked | safe }}</div>
+    <div class="modal" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Modal title</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p>Modal body text goes here.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary">Save changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Modal title</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p>Modal body text goes here.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary">Save changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        {% for date, data in sessions %}
+            <div class="col-12 col-md-6 pr-md-5 mb-4">
+                <strong>{{ date }}</strong><br>
+                {% for session in data %}
+                    <div id="session{{ session.id }}" class="modal" tabindex="-1" role="dialog">
+                        <div class="modal-dialog" role="document">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h6 class="modal-title">{{ session.title }}</h6>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+                                    {% if session.summary %}{{ session.summary | marked | safe }}{% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <span data-toggle="modal" data-target="#session{{ session.id }}" class="cursor-pointer">{{ session.start_at[:-3] }}: {% if session.track %}[{{ event.tracks[session.track].name }}] {% endif %}{{ session.title }}</span><br>
+                {% endfor %}
+            </div>
+        {% endfor %}
+    </div>
+
+    <div id="speakers"></div>
+    <hr class="my-5">
+    <h5 class="mb-5"><span class="badge badge-primary"><i class="material-icons">star</i></span> Speakers</h5>
+    <div class="row">
+        <div class="col-12 col-md-6 pr-md-5">
+            <div class="media text-smr mb-4">
+                {% if contents['speakers.dambre'].images %}
+                    <img src="{{ contents['speakers.dambre'].images.0.image }}" class="rounded-circle mr-3 wx-64">
+                {% endif %}
+                <div class="media-body">
+                    <h5 class="mt-0"></h5>
+                    {{ contents['speakers.dambre'].value | marked | safe }}
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-6 pr-md-5">
+            <div class="media text-smr mb-4">
+                {% if contents['speakers.escobar'].images %}
+                    <img src="{{ contents['speakers.escobar'].images.0.image }}" class="rounded-circle mr-3 wx-64">
+                {% endif %}
+                <div class="media-body">
+                    <h5 class="mt-0"></h5>
+                    {{ contents['speakers.escobar'].value | marked | safe }}
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-6 pr-md-5">
+            <div class="media text-smr mb-4">
+                {% if contents['speakers.jochen'].images %}
+                    <img src="{{ contents['speakers.jochen'].images.0.image }}" class="rounded-circle mr-3 wx-64">
+                {% endif %}
+                <div class="media-body">
+                    <h5 class="mt-0"></h5>
+                    {{ contents['speakers.jochen'].value | marked | safe }}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="organizers"></div>
     <hr class="my-5">
     <h5 class="mb-5"><span class="badge badge-primary"><i class="material-icons">people</i></span> Organisers</h5>
     <div class="row">
         <div class="col-12 col-md-6 pr-md-5">
             <div class="media text-smr mb-4">
-                <img src="https://www.gravatar.com/avatar/00000000000000000000000000000000?d=retro&f=y&s=64" class="rounded-circle mr-3 av-64">
+                {% if contents['organisers.tom'].images %}
+                    <img src="{{ contents['organisers.tom'].images.0.image }}" class="rounded-circle mr-3 wx-64">
+                {% endif %}
                 <div class="media-body">
                     <h5 class="mt-0"></h5>
-                    <strong>Tom De Swaef</strong> (ILVO - Plant Sciences Unit) is a senior scientist working on Functional-Structural Plant and crop models to study genotype-by-environment-by-management interactions. His mission is improving the knowledge on dynamic plant behaviour to support breeding and crop management practice.
+                    {{ contents['organisers.tom'].value | marked | safe }}
                 </div>
             </div>
         </div>
         <div class="col-12 col-md-6 pr-md-5">
             <div class="media text-smr mb-4">
-                <img src="https://www.gravatar.com/avatar/00000000000000000000000000000000?d=retro&f=y&s=64" class="rounded-circle mr-3 av-64">
+                {% if contents['organisers.peter'].images %}
+                    <img src="{{ contents['organisers.peter'].images.0.image }}" class="rounded-circle mr-3 wx-64">
+                {% endif %}
                 <div class="media-body">
                     <h5 class="mt-0"></h5>
-                    <strong>Peter Lootens</strong>
+                    {{ contents['organisers.peter'].value | marked | safe }}
                 </div>
             </div>
         </div>
         <div class="col-12 col-md-6 pr-md-5">
             <div class="media text-smr mb-4">
-                <img src="https://www.gravatar.com/avatar/00000000000000000000000000000000?d=retro&f=y&s=64" class="rounded-circle mr-3 av-64">
+                {% if contents['organisers.kathy'].images %}
+                    <img src="{{ contents['organisers.kathy'].images.0.image }}" class="rounded-circle mr-3 wx-64">
+                {% endif %}
                 <div class="media-body">
                     <h5 class="mt-0"></h5>
-                    <strong>Kathy Steppe</strong>
+                    {{ contents['organisers.kathy'].value | marked | safe }}
                 </div>
             </div>
         </div>
         <div class="col-12 col-md-6 pr-md-5">
             <div class="media text-smr mb-4">
-                <img src="https://www.gravatar.com/avatar/00000000000000000000000000000000?d=retro&f=y&s=64" class="rounded-circle mr-3 av-64">
+                {% if contents['organisers.michiel'].images %}
+                    <img src="{{ contents['organisers.michiel'].images.0.image }}" class="rounded-circle mr-3 wx-64">
+                {% endif %}
                 <div class="media-body">
                     <h5 class="mt-0"></h5>
-                    <strong>Michiel Stock</strong> (Ghent University - KERMIT) is a postdoctoral researcher interested in machine learning method for modelling interactions between molecules, microorganisms, plants and animals. His mission is spread the use of computational intelligence in the diverse subdisciplines of bioscience engineering.
+                    {{ contents['organisers.michiel'].value | marked | safe }}
                 </div>
             </div>
         </div>
         <div class="col-12 col-md-6 pr-md-5">
             <div class="media text-smr mb-4">
-                <img src="{{ url_for('static', filename='images/francis.jpg') }}" class="rounded-circle mr-3 wx-64">
+                {% if contents['organisers.francis'].images %}
+                    <img src="{{ contents['organisers.francis'].images.0.image }}" class="rounded-circle mr-3 wx-64">
+                {% endif %}
                 <div class="media-body">
                     <h5 class="mt-0"></h5>
-                    <strong>Francis wyffels</strong> (Ghent University - IDLab-AIRO) is an early career professor with expertise in the domain of machine learning and robotics. Furthermore, Francis wyffels strongly believes in dissemination activities. By means of international projects with children, students and schools, he wants to ensure a more realistic perspective on what robotics can achieve, and hopefully reduce the almost innate fear for robotics.
+                    {{ contents['organisers.francis'].value | marked | safe }}
                 </div>
             </div>
         </div>
     </div>
-    {{ sessions }}
+
+    <div class="d-md-none text-center pt-4">
+        <a href="https://www.ugent.be/ea/elis/en" target="_blank">
+            <img src="{{ url_for('static', filename='images/ugent.svg') }}" class="wx-80 ml-4 mx-3">
+        </a>
+        <a href="https://www.ilvo.vlaanderen.be/" target="_blank">
+            <img src="{{ url_for('static', filename='images/ilvo.png') }}" class="wx-96 ml-4 mx-3">
+        </a>
+    </div>
 
     <footer class="mt-5 py-4 text-sm text-secondary">
         <hr class="mb-4">
-        {% if evan.is_open_for_registration %}
-            <a href="{{ evan.href_registration }}" class="float-right" target="_blank">Register <i class="material-icons">launch</i></a>
+        {% if event.is_open_for_registration %}
+            <a href="{{ event.href_registration }}" class="float-right" target="_blank">Register <i class="material-icons">launch</i></a>
+        {% else %}
+            <a href="#/abstracts/" class="float-right">Submit an abstract <i class="material-icons">expand_less</i></a>
         {% endif %}
         <span>&copy; 2019 <strong>Ghent University</strong></span>
     </footer>
