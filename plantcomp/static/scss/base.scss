@@ -1,0 +1,81 @@
+$ugent-blue: #1e64c8;
+$ugent-yellow: #ffd200;
+$elis-purple: #6f71b9;
+
+$font-weight-light: 300;
+$font-weight-normal: 400;
+$font-weight-strong: 600;
+
+$primary-color: $ugent-blue;
+
+
+body {
+    font-family: 'Raleway', Geneva, Verdana, sans-serif;
+    background: whitesmoke url(../images/bg-pattern.png);
+    border: 10px solid $ugent-blue;
+}
+
+h1, h2, h3, h4 {
+    font-weight: $font-weight-light;
+}
+
+h1 {
+    color: $ugent-blue;
+}
+
+h5, b, strong {
+    font-weight: $font-weight-strong;
+}
+
+h5 {
+    color: $primary-color;
+
+    .badge {
+        margin-right: .25rem;
+        padding: .25em .4em .15em;
+    }
+
+    .material-icons {
+        vertical-align: text-top;
+    }
+}
+
+h6 {
+    text-transform: uppercase;
+    font-size: 1.1em;
+}
+
+.badge-primary {
+    background-color: $primary-color !important;
+}
+
+.text-primary {
+    color: $primary-color !important;
+}
+
+.material-icons {
+    font-size: 1em;
+    vertical-align: middle;
+}
+
+.text-smr {
+    font-size: smaller;
+    line-height: 1.4;
+}
+
+.text-sm {
+    font-size: small;
+    line-height: 1.4;
+}
+
+img.wx-64 {
+    width: 64px;
+}
+
+img.wx-80 {
+    width: 80px;
+}
+
+img.wx-96 {
+    width: 96px;
+}

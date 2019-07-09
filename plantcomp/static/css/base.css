@@ -1,0 +1,52 @@
+body {
+  font-family: 'Raleway', Geneva, Verdana, sans-serif;
+  background: whitesmoke url(../images/bg-pattern.png);
+  border: 10px solid #1e64c8; }
+
+  h1, h2, h3, h4 {
+    font-weight: 300; }
+
+    h1 {
+      color: #1e64c8; }
+
+      h5, b, strong {
+        font-weight: 600; }
+
+        h5 {
+          color: #1e64c8; }
+          h5 .badge {
+            margin-right: 0.25rem;
+            padding: 0.25em 0.4em 0.15em; }
+            h5 .material-icons {
+              vertical-align: text-top; }
+
+h6 {
+  text-transform: uppercase;
+  font-size: 1.1em; }
+
+  .badge-primary {
+    background-color: #1e64c8 !important; }
+
+    .text-primary {
+      color: #1e64c8 !important; }
+
+      .material-icons {
+        font-size: 1em;
+        vertical-align: middle; }
+
+        .text-smr {
+          font-size: smaller;
+          line-height: 1.4; }
+
+          .text-sm {
+            font-size: small;
+            line-height: 1.4; }
+
+            img.wx-64 {
+              width: 64px; }
+
+              img.wx-80 {
+                width: 80px; }
+
+                img.wx-96 {
+                  width: 96px; }

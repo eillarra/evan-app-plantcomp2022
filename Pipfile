@@ -1,0 +1,24 @@
+[[source]]
+url = "https://pypi.python.org/simple"
+verify_ssl = true
+name = "pypi"
+
+[requires]
+python_version = "3.7"
+
+[packages]
+commonmark = "*"
+flask = "*"
+flask-assets = "*"
+flask-caching = "*"
+flask-htmlmin = "*"
+gunicorn = "*"
+pyscss = "*"
+redis = "*"
+requests = "*"
+
+[dev-packages]
+flake8 = "*"
+flake8-mypy = "*"
+pytest = "*"
+pytest-cov = "*"
