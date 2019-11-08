@@ -10,7 +10,7 @@ While in development, you will need to install all dependencies:
 
 Running the server
 ------------------
-    $ python runserver.py
+    $ flask run
 
 Style guide
 -----------
