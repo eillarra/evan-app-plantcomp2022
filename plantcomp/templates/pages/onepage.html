@@ -2,119 +2,119 @@
 
 
 {% block scripts %}
-    <script>$('body').scrollspy({target: '#main-nav', offset: 50});</script>
+  <script>$('body').scrollspy({target: '#main-nav', offset: 50});</script>
 {% endblock %}
 
 {% block content %}
-    <div class="d-none d-md-block float-right mt-3">
-        <a href="https://www.ugent.be/ea/elis/en" class="d-inline-block" target="_blank">
-            <img src="{{ url_for('static', filename='images/ugent.svg') }}" class="float-right wx-64 ml-4">
-        </a>
-        <a href="https://www.ilvo.vlaanderen.be/" class="d-inline-block" target="_blank">
-            <img src="{{ url_for('static', filename='images/ilvo.png') }}" class="float-right wx-80 ml-4">
-        </a>
-    </div>
-    <a href=".">
-        <img src="{{ url_for('static', filename='images/plantcomp.svg') }}" class="logo mb-3">
+  <div class="d-none d-md-block float-right mt-3">
+    <a href="https://www.ugent.be/ea/elis/en" class="d-inline-block" target="_blank">
+      <img src="{{ url_for('static', filename='images/ugent.svg') }}" class="float-right wx-64 ml-4">
     </a>
-    <h1 class="d-none">{{ event.name }}</h1>
-    <h4 class="subheader">{{ event.full_name }}</h4>
+    <a href="https://www.ilvo.vlaanderen.be/" class="d-inline-block" target="_blank">
+      <img src="{{ url_for('static', filename='images/ilvo.png') }}" class="float-right wx-80 ml-4">
+    </a>
+  </div>
+  <a href=".">
+    <img src="{{ url_for('static', filename='images/plantcomp.svg') }}" class="logo mb-3">
+  </a>
+  <h1 class="d-none">{{ event.name }}</h1>
+  <h4 class="subheader">{{ event.full_name }}</h4>
 
-    <div class="sticky-top bg-white mt-4 mb-5 pb-2">
-        <nav class="navbar navbar-expand-lg navbar-light">
-            <a class="navbar-brand" href="">PlantComp</a>
-        </nav>
+  <div class="sticky-top bg-white mt-4 mb-5 pb-2">
+    <nav class="navbar navbar-expand-lg navbar-light">
+      <a class="navbar-brand" href="">PlantComp</a>
+    </nav>
+  </div>
+
+  <div class="row">
+    <div class="col-12 col-md-6 pr-md-5 mb-4">
+      <div class="marked">{{ event.presentation | marked | safe }}</div>
     </div>
-
-    <div class="row">
-        <div class="col-12 col-md-6 pr-md-5 mb-4">
-            <div class="marked">{{ event.presentation | marked | safe }}</div>
-        </div>
-        <div class="col-12 col-md-6">
-            <div class="bg-warning p-4">
-                We are sorry to inform that the 2020 PlantComp workshop has been cancelled.
-                Check this website for future announcements.
-            </div>
-        </div>
+    <div class="col-12 col-md-6">
+      <div class="bg-warning p-4">
+        We are sorry to inform that the 2020 PlantComp workshop has been cancelled.
+        Check this website for future announcements.
+      </div>
     </div>
+  </div>
 
-    <div id="organizers"></div>
-    <hr class="my-5">
-    <h5 class="mb-5"><span class="badge badge-primary"><i class="material-icons">people</i></span> Organisers</h5>
-    <div class="row">
-        <div class="col-12 col-md-6 pr-md-5">
-            <div class="media text-smr mb-4">
-                {% if contents['organisers.tom'].images %}
-                    <img src="{{ contents['organisers.tom'].images.0.href }}" class="rounded-circle mr-3 wx-64">
-                {% endif %}
-                <div class="media-body">
-                    <h5 class="mt-0"></h5>
-                    {{ contents['organisers.tom'].value | marked | safe }}
-                </div>
-            </div>
-        </div>
-        <div class="col-12 col-md-6 pr-md-5">
-            <div class="media text-smr mb-4">
-                {% if contents['organisers.peter'].images %}
-                    <img src="{{ contents['organisers.peter'].images.0.href }}" class="rounded-circle mr-3 wx-64">
-                {% endif %}
-                <div class="media-body">
-                    <h5 class="mt-0"></h5>
-                    {{ contents['organisers.peter'].value | marked | safe }}
-                </div>
-            </div>
-        </div>
-        <div class="col-12 col-md-6 pr-md-5">
-            <div class="media text-smr mb-4">
-                {% if contents['organisers.kathy'].images %}
-                    <img src="{{ contents['organisers.kathy'].images.0.href }}" class="rounded-circle mr-3 wx-64">
-                {% endif %}
-                <div class="media-body">
-                    <h5 class="mt-0"></h5>
-                    {{ contents['organisers.kathy'].value | marked | safe }}
-                </div>
-            </div>
-        </div>
-        <div class="col-12 col-md-6 pr-md-5">
-            <div class="media text-smr mb-4">
-                {% if contents['organisers.michiel'].images %}
-                    <img src="{{ contents['organisers.michiel'].images.0.href }}" class="rounded-circle mr-3 wx-64">
-                {% endif %}
-                <div class="media-body">
-                    <h5 class="mt-0"></h5>
-                    {{ contents['organisers.michiel'].value | marked | safe }}
-                </div>
-            </div>
-        </div>
-        <div class="col-12 col-md-6 pr-md-5">
-            <div class="media text-smr mb-4">
-                {% if contents['organisers.francis'].images %}
-                    <img src="{{ contents['organisers.francis'].images.0.href }}" class="rounded-circle mr-3 wx-64">
-                {% endif %}
-                <div class="media-body">
-                    <h5 class="mt-0"></h5>
-                    {{ contents['organisers.francis'].value | marked | safe }}
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="d-md-none text-center pt-4">
-        <a href="https://www.ugent.be/ea/elis/en" target="_blank">
-            <img src="{{ url_for('static', filename='images/ugent.svg') }}" class="wx-80 ml-4 mx-3">
-        </a>
-        <a href="https://www.ilvo.vlaanderen.be/" target="_blank">
-            <img src="{{ url_for('static', filename='images/ilvo.png') }}" class="wx-96 ml-4 mx-3">
-        </a>
-    </div>
-
-    <footer class="mt-5 py-4 text-sm text-secondary">
-        <hr class="mb-4">
-        {% if event.is_open_for_registration %}
-            <a href="{{ event.href_registration }}" class="float-right" target="_blank">Register <i class="material-icons">launch</i></a>
-        {% else %}
-            <a href="#/abstracts/" class="float-right">Submit an abstract <i class="material-icons">expand_less</i></a>
+  <div id="organizers"></div>
+  <hr class="my-5">
+  <h5 class="mb-5"><span class="badge badge-primary"><i class="material-icons">people</i></span> Organisers</h5>
+  <div class="row">
+    <div class="col-12 col-md-6 pr-md-5">
+      <div class="media text-smr mb-4">
+        {% if contents['organisers.tom'].files %}
+          <img src="{{ contents['organisers.tom'].files.0.url }}" class="rounded-circle mr-3 wx-64">
         {% endif %}
-        <span>&copy; 2019 <strong>Ghent University</strong></span>
-    </footer>
+        <div class="media-body">
+          <h5 class="mt-0"></h5>
+          {{ contents['organisers.tom'].value | marked | safe }}
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 pr-md-5">
+      <div class="media text-smr mb-4">
+        {% if contents['organisers.peter'].files %}
+          <img src="{{ contents['organisers.peter'].files.0.url }}" class="rounded-circle mr-3 wx-64">
+        {% endif %}
+        <div class="media-body">
+          <h5 class="mt-0"></h5>
+          {{ contents['organisers.peter'].value | marked | safe }}
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 pr-md-5">
+      <div class="media text-smr mb-4">
+        {% if contents['organisers.kathy'].files %}
+          <img src="{{ contents['organisers.kathy'].files.0.url }}" class="rounded-circle mr-3 wx-64">
+        {% endif %}
+        <div class="media-body">
+          <h5 class="mt-0"></h5>
+          {{ contents['organisers.kathy'].value | marked | safe }}
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 pr-md-5">
+      <div class="media text-smr mb-4">
+        {% if contents['organisers.michiel'].files %}
+          <img src="{{ contents['organisers.michiel'].files.0.url }}" class="rounded-circle mr-3 wx-64">
+        {% endif %}
+        <div class="media-body">
+          <h5 class="mt-0"></h5>
+          {{ contents['organisers.michiel'].value | marked | safe }}
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 pr-md-5">
+      <div class="media text-smr mb-4">
+        {% if contents['organisers.francis'].files %}
+          <img src="{{ contents['organisers.francis'].files.0.url }}" class="rounded-circle mr-3 wx-64">
+        {% endif %}
+        <div class="media-body">
+          <h5 class="mt-0"></h5>
+          {{ contents['organisers.francis'].value | marked | safe }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="d-md-none text-center pt-4">
+    <a href="https://www.ugent.be/ea/elis/en" target="_blank">
+      <img src="{{ url_for('static', filename='images/ugent.svg') }}" class="wx-80 ml-4 mx-3">
+    </a>
+    <a href="https://www.ilvo.vlaanderen.be/" target="_blank">
+      <img src="{{ url_for('static', filename='images/ilvo.png') }}" class="wx-96 ml-4 mx-3">
+    </a>
+  </div>
+
+  <footer class="mt-5 py-4 text-sm text-secondary">
+    <hr class="mb-4">
+    {% if event.is_open_for_registration %}
+      <a href="{{ event.href_registration }}" class="float-right" target="_blank">Register <i class="material-icons">launch</i></a>
+    {% else %}
+      <a href="#/abstracts/" class="float-right">Submit an abstract <i class="material-icons">expand_less</i></a>
+    {% endif %}
+    <span>&copy; 2019 <strong>Ghent University</strong></span>
+  </footer>
 {% endblock %}
