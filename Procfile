@@ -1,1 +1,1 @@
-web: gunicorn -b :5000 plantcomp:app
+web: gunicorn -b :5000 plantcomp.app:create_app()

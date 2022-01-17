@@ -4,19 +4,22 @@ verify_ssl = true
 name = "pypi"
 
 [requires]
-python_version = "3.8"
+python_version = "3.9"
 
 [packages]
 commonmark = "*"
+environs = "*"
 flask = "*"
 flask-assets = "*"
 flask-caching = "*"
+flask-compress = "*"
+flask-htmlmin = "*"
 gunicorn = "*"
 pyscss = "*"
 redis = "*"
-requests = "*"
 
 [dev-packages]
+black = "==21.12b0"
 flake8 = "*"
 flake8-mypy = "*"
 pytest = "*"

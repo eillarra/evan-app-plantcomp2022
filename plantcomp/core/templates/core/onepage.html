@@ -1,0 +1,257 @@
+{% extends 'base.html' %}
+
+
+{% block scripts %}
+  {% assets filters='rjsmin', output='site/__bundle__/core/index.js',
+    'core/js/v-shared.js',
+    'core/js/onepage.js' %}
+    <script type="text/javascript" src="{{ ASSET_URL }}"></script>
+  {% endassets %}
+{% endblock %}
+
+{% block drawer %}
+  <q-drawer show-if-above v-model="visibleDrawer" side="left" content-class="bg-grey-1 q-pt-lg q-pl-sm text-weight-medium" :width="250">
+    <q-scroll-area v-if="event" class="fit">
+      <p><img src="{{ url_for('static', filename='images/logo.svg') }}{% raw %}" class="q-ma-sm plantcomp" alt="Logo"></p>
+      <q-list dense>
+        <q-separator class="q-my-md bg-white"></q-separator>
+        <q-item clickable :to="{name: 'index'}" exact active-class="text-primary">
+          <q-item-section avatar><q-icon name="home"></q-icon></q-item-section>
+          <q-item-section>Home</q-item-section>
+        </q-item>
+        <q-item clickable :to="{name: 'registration'}" exact active-class="text-primary">
+          <q-item-section avatar><q-icon name="drive_file_rename_outline"></q-icon></q-item-section>
+          <q-item-section>Registration</q-item-section>
+        </q-item>
+        <q-item clickable :to="{name: 'abstracts'}" exact active-class="text-primary">
+          <q-item-section avatar><q-icon name="send"></q-icon></q-item-section>
+          <q-item-section>Abstract submission</q-item-section>
+        </q-item>
+        <q-item clickable :to="{name: 'frontiers'}" exact active-class="text-primary">
+          <q-item-section avatar><q-icon name="feed"></q-icon></q-item-section>
+          <q-item-section>Special Issue</q-item-section>
+        </q-item>
+        <q-separator class="q-my-md bg-white"></q-separator>
+        <q-item clickable :to="{name: 'program'}" exact active-class="text-primary">
+          <q-item-section avatar><q-icon name="view_week"></q-icon></q-item-section>
+          <q-item-section>Program</q-item-section>
+        </q-item>
+        <q-item clickable :to="{name: 'speakers'}" exact active-class="text-primary">
+          <q-item-section avatar><q-icon name="campaign"></q-icon></q-item-section>
+          <q-item-section>Invited speakers</q-item-section>
+        </q-item>
+        <q-item clickable :to="{name: 'organisers'}" exact active-class="text-primary">
+          <q-item-section avatar><q-icon name="groups"></q-icon></q-item-section>
+          <q-item-section>Organisers</q-item-section>
+        </q-item>
+        <q-separator class="q-my-md bg-white"></q-separator>
+        <!--<q-item clickable :to="{name: 'venue'}" exact active-class="text-primary">
+          <q-item-section avatar><q-icon name="place"></q-icon></q-item-section>
+          <q-item-section>Venue</q-item-section>
+        </q-item>
+        <q-item clickable :to="{name: 'venue-accommodation'}" exact active-class="text-primary">
+          <q-item-section avatar><q-icon name="hotel"></q-icon></q-item-section>
+          <q-item-section>Accommodation</q-item-section>
+        </q-item>
+        <q-item clickable :to="{name: 'venue-transportation'}" exact active-class="text-primary">
+          <q-item-section avatar><q-icon name="tram"></q-icon></q-item-section>
+          <q-item-section>Transportation</q-item-section>
+        </q-item>-->
+        <q-item clickable tag="a" href="https://visit.gent.be/en/good-know/practical-information/why-ghent" target="_blank">
+          <q-item-section avatar><q-icon name="holiday_village"></q-icon></q-item-section>
+          <q-item-section>About Ghent</q-item-section>
+          <q-item-section side><q-icon name="launch" size="xs" class="text-grey-5"></q-icon></q-item-section>
+        </q-item>
+      </q-list>
+    </q-scroll-area>
+  </q-drawer>
+{% endraw %}
+{% endblock %}
+
+{% block footer_links %}
+{% raw %}
+  <div class="row items-center q-col-gutter-y-lg q-col-gutter-x-xl q-mb-xl q-pt-lg">
+    <div v-for="sponsor in sponsors" v-show="sponsor.logo" class="col-3 col-md-2 text-center">
+      <a :href="sponsor.website" target="_blank" rel="noopener">
+        <img :src="sponsor.logo" :title="sponsor.name" class="logo">
+      </a>
+    </div>
+  </div>
+{% endraw %}
+{% endblock %}
+
+{% block content %}
+{% raw %}
+  <div v-cloak v-if="event" class="row">
+    <div class="col-12 col-md-10 col-lg-9">
+      <h5 v-if="$q.screen.lt.md" class="q-mt-md q-mb-none">
+        <q-btn flat @click="visibleDrawer = !visibleDrawer" round dense icon="menu" class="menu-icon"></q-btn>
+        <span>{{ event.name }}</span>
+      </h5>
+      <h4 v-else class="q-mt-sm q-mb-none">{{ event.name }}</h4>
+      <h5 class="text-body2 q-mt-xs q-mb-xl">{{ event.full_name }}<br>
+         {{ event_dates }}, {{ event.city }}, {{ event.country.name }}</h5>
+      <div is="router-view"></div>
+    </div>
+  </div>
+{% endraw %}
+{% endblock %}
+
+{% block vue_templates %}
+{% raw %}
+
+  <script type="text/x-template" id="v-index">
+    <div v-if="event">
+      <div class="row q-mb-lg" :class="{'q-col-gutter-y-md q-col-gutter-x-xl': $q.screen.gt.sm, 'q-col-gutter-md': $q.screen.lt.md}">
+        <div class="col-12 col-md-6">
+          <marked :text="event.presentation" />
+        </div>
+        <div class="col-12 col-md-6">
+          <blockquote v-if="dates.length">
+            <strong>Important dates</strong>
+            <ul class="q-pl-md">
+              <li v-for="date in dates">{{ date.formatted }}: {{ date.label }}</li>
+            </ul>
+          </blockquote>
+        </div>
+      </div>
+      <!--<q-responsive :ratio="($q.screen.lt.md) ? (1/1) : (2/1)">
+        <q-img src="{% endraw %}{{ url_for('static', filename='images/canoeing.jpg') }}{% raw %}" class="rounded-borders" />
+      </q-responsive>-->
+    </div>
+  </script>
+
+  <script type="text/x-template" id="v-abstracts">
+    <div v-if="contents">
+      <h5 class="q-mt-none q-mb-lg">Abstract submission</h5>
+      <q-banner v-if="event.is_open_for_abstract_submission" rounded inline-actions class="bg-yellow-2 text-dark q-mt-lg q-mb-xl">
+        <template v-slot:avatar>
+          <q-icon name="schedule_send" />
+        </template>
+        Submission deadline: <strong>{{ event.abstractSubmissionDeadline }}</strong>
+        <template v-slot:action>
+          <q-btn flat color="orange-8" label="Submit abstract" type="a" target="_blank" rel="noopener" :href="event.abstract_url" />
+        </template>
+      </q-banner>
+      <marked :text="contents['abstract_submission'].value" />
+    </div>
+  </script>
+
+  <script type="text/x-template" id="v-frontiers">
+    <div v-if="contents">
+      <h5 class="q-mt-none q-mb-lg">Special Issue in <em>Frontiers in Plant Science</em></h5>
+      <img src="{% endraw %}{{ url_for('static', filename='images/frontiers.svg') }}{% raw %}" class="frontiers float-right q-ml-lg q-mb-lg">
+      <marked :text="contents['frontiers'].value" />
+    </div>
+  </script>
+
+  <script type="text/x-template" id="v-organisers">
+    <div v-if="contents">
+      <h5 class="q-mt-none q-mb-lg">Organisers</h5>
+      <marked :text="contents['organisers'].value" class="people-marked" />
+    </div>
+  </script>
+
+  <script type="text/x-template" id="v-program">
+    <div v-if="contents">
+      <h5 class="q-mt-none q-mb-lg">Program</h5>
+      <marked :text="contents['program.intro'].value" />
+    </div>
+  </script>
+
+  <script type="text/x-template" id="v-registration">
+    <div v-if="event && contents">
+      <h5 class="q-mt-none q-mb-lg">Registration</h5>
+      <q-banner rounded inline-actions class="bg-light-green-1 text-dark q-my-lg rounded-borders">
+        <template v-slot:avatar>
+          <q-icon name="pending_actions" />
+        </template>
+        <span v-if="event.is_open_for_registration">
+          Early registration deadline: <strong>{{ event.registrationEarlyDeadline }}</strong>
+        </span>
+        <span>Registrations will open on <strong>{{ event.registration_start_date }}</strong></span>
+        <template v-if="event.is_open_for_registration" v-slot:action>
+          <q-btn flat color="orange-8" label="Register" type="a" target="_blank" rel="noopener" :href="event.registration_url" />
+        </template>
+      </q-banner>
+      <marked :text="contents['registration'].value" />
+      <q-markup-table flat class="q-my-lg">
+        <thead>
+          <tr>
+            <th></th>
+            <th v-if="earlyFeesExist">Early registration</th>
+            <th>Late registration</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="(item, idx) in fees" :key="idx">
+            <td>{{ item[false][0].notes }}</td>
+            <td v-if="earlyFeesExist" data-th="Early" class="text-center">{{ item[true][0].value }} EUR</td>
+            <td data-th="Late" class="text-center">{{ item[false][0].value }} EUR</td>
+          </tr>
+        </tbody>
+      </q-markup-table>
+    </div>
+  </script>
+
+  <script type="text/x-template" id="v-speakers">
+    <div v-if="contents">
+      <h5 class="q-mt-none q-mb-lg">Invited speakers</h5>
+      <marked :text="contents['speakers'].value" class="people-marked" />
+    </div>
+  </script>
+
+  <script type="text/x-template" id="v-sponsors-call">
+    <div v-if="contents">
+      <h5 class="q-mt-none q-mb-lg">Call for sponsors</h5>
+      <marked :text="contents['sponsors.call'].value" />
+    </div>
+  </script>
+
+  <script type="text/x-template" id="v-venue">
+    <div v-if="venue">
+      <h5 class="q-mt-none q-mb-lg">Venue: {{ venue.name }}</h5>
+      <q-btn v-if="venue.gmaps" unelevated type="a" :href="venue.gmaps" target="_blank" rel="noopener" color="orange-8" label="View on Google Maps" class="float-right q-ml-lg q-mb-lg"></q-btn>
+      <marked :text="venue.presentation" class="q-mb-xl" />
+      <q-responsive :ratio="($q.screen.lt.md) ? (1/1) : (2/1)">
+        <q-img src="{% endraw %}{{ url_for('static', filename='images/het-pand--patio.jpg') }}{% raw %}" class="rounded-borders" />
+      </q-responsive>
+    </div>
+  </script>
+
+  <script type="text/x-template" id="v-venue-accommodation">
+    <div v-if="contents">
+      <h5 class="q-mt-none q-mb-lg">Accommodation</h5>
+      <div class="row justify-between q-mb-xl" :class="{'q-col-gutter-xl': $q.screen.gt.sm, 'q-col-gutter-md': $q.screen.lt.md}">
+        <div class="col-12 col-md-6">
+          <marked :text="contents['venue.accommodation'].value" />
+        </div>
+        <div class="col-12 col-md-5">
+          <q-btn unelevated type="a" href="https://visit.gent.be/en/overnight-stay" target="_blank" rel="noopener" color="orange-8" label="More info at visit.gent" class="full-width" />
+        </div>
+      </div>
+      <q-responsive :ratio="2/1">
+        <iframe src="https://www.google.com/maps/d/embed?mid=1vwYDe9SWobnWHuF4lhEU0fFkyyqYSojs" width="640" height="480" class="no-border rounded-borders"></iframe>
+      </q-responsive>
+    </div>
+  </script>
+
+  <script type="text/x-template" id="v-venue-transportation">
+    <div v-if="contents">
+      <h5 class="q-mt-none q-mb-lg">Transportation</h5>
+      <div class="row justify-between q-mb-xl" :class="{'q-col-gutter-xl': $q.screen.gt.sm, 'q-col-gutter-md': $q.screen.lt.md}">
+        <div class="col-12 col-md-6">
+          <marked :text="contents['venue.transportation'].value" />
+        </div>
+        <div class="col-12 col-md-5">
+          <q-btn unelevated type="a" href="https://visit.gent.be/en/good-know/practical-information/how-reach-ghent" target="_blank" rel="noopener" color="orange-8" label="More info at visit.gent" class="full-width" />
+          <q-responsive :ratio="1/1" class="q-mt-xl">
+            <q-img src="{% endraw %}{{ url_for('static', filename='images/transport.jpg') }}{% raw %}" class="rounded-borders" />
+          </q-responsive>
+        </div>
+      </div>
+    </div>
+  </script>
+
+{% endraw %}
+{% endblock %}
