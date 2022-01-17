@@ -48,7 +48,12 @@ var Store = new Vuex.Store({
         } catch (e) {
           res.data.abstractSubmissionDeadline = null;
         }
+        res.data.sessions.map(function (obj) {
+          obj.startAt = moment(obj.start_at);
+          return obj;
+        });
         state.event = res.data;
+
         Quasar.plugins.Loading.hide();
 
         setTimeout(function () {
@@ -118,7 +123,35 @@ var OrganisersView = {
 
 var ProgramView = {
   template: '#v-program',
+  computed: _.extend(
+    Vuex.mapState(['event', 'contents']), {
+    program: function () {
+      if (!this.event) return null;
+      return _.groupBy(this.event.sessions.map(function (obj) {
+        obj.day = obj.startAt.format('dddd, MMM D');
+        return obj;
+      }), 'day');
+    }
+  })
+};
+
+var ProgramSpeakersView = {
+  template: '#v-program-speakers',
   computed: Vuex.mapState(['event', 'contents'])
+};
+
+var ProgramWorkshopsView = {
+  template: '#v-program-workshops',
+  computed: _.extend(
+    Vuex.mapState(['event', 'contents']), {
+    workshops: function () {
+      if (!this.event || !this.event.sessions.length) return [];
+
+      return this.event.sessions.filter(function (obj) {
+        return obj.track == 17;
+      });
+    }
+  })
 };
 
 var RegistrationView = {
@@ -138,11 +171,6 @@ var RegistrationView = {
       return _.where(this.event.fees, {is_early: true}).length > 0;
     }
   })
-};
-
-var SpeakersView = {
-  template: '#v-speakers',
-  computed: Vuex.mapState(['event', 'contents'])
 };
 
 var VenueView = {
@@ -199,16 +227,22 @@ var Router = new VueRouter({
       component: ProgramView
     },
     {
+      name: 'program-speakers',
+      path: '/speakers/',
+      pathToRegexpOptions: {strict: true},
+      component: ProgramSpeakersView
+    },
+    {
+      name: 'program-workshops',
+      path: '/workshops/',
+      pathToRegexpOptions: {strict: true},
+      component: ProgramWorkshopsView
+    },
+    {
       name: 'registration',
       path: '/registration/',
       pathToRegexpOptions: {strict: true},
       component: RegistrationView
-    },
-    {
-      name: 'speakers',
-      path: '/speakers/',
-      pathToRegexpOptions: {strict: true},
-      component: SpeakersView
     },
     {
       name: 'venue',

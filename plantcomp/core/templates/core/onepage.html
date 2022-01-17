@@ -36,13 +36,13 @@
           <q-item-section avatar><q-icon name="view_week"></q-icon></q-item-section>
           <q-item-section>Program</q-item-section>
         </q-item>
-        <q-item clickable :to="{name: 'speakers'}" exact active-class="text-primary">
+        <q-item clickable :to="{name: 'program-speakers'}" exact active-class="text-primary">
           <q-item-section avatar><q-icon name="campaign"></q-icon></q-item-section>
           <q-item-section>Invited speakers</q-item-section>
         </q-item>
-        <q-item clickable :to="{name: 'organisers'}" exact active-class="text-primary">
-          <q-item-section avatar><q-icon name="groups"></q-icon></q-item-section>
-          <q-item-section>Organisers</q-item-section>
+        <q-item clickable :to="{name: 'program-workshops'}" exact active-class="text-primary">
+          <q-item-section avatar><q-icon name="dashboard"></q-icon></q-item-section>
+          <q-item-section>Workshops</q-item-section>
         </q-item>
         <q-separator class="q-my-md bg-white"></q-separator>
         <!--<q-item clickable :to="{name: 'venue'}" exact active-class="text-primary">
@@ -61,6 +61,11 @@
           <q-item-section avatar><q-icon name="holiday_village"></q-icon></q-item-section>
           <q-item-section>About Ghent</q-item-section>
           <q-item-section side><q-icon name="launch" size="xs" class="text-grey-5"></q-icon></q-item-section>
+        </q-item>
+        <q-separator class="q-my-md bg-white"></q-separator>
+        <q-item clickable :to="{name: 'organisers'}" exact active-class="text-primary">
+          <q-item-section avatar><q-icon name="groups"></q-icon></q-item-section>
+          <q-item-section>Organisers</q-item-section>
         </q-item>
       </q-list>
     </q-scroll-area>
@@ -153,9 +158,41 @@
   </script>
 
   <script type="text/x-template" id="v-program">
-    <div v-if="contents">
+    <div v-if="event && contents">
       <h5 class="q-mt-none q-mb-lg">Program</h5>
       <marked :text="contents['program.intro'].value" />
+      <div class="row q-col-gutter-xl">
+        <div v-for="(sessions, day, idx) in program" class="col-12 col-md-6">
+          <h6 class="text-body1 text-weight-bold">{{ day }}</h6>
+          <q-list separator dense>
+            <q-item v-for="session in sessions">
+              <q-item-label>{{ session.startAt.format('HH:mm') }}: {{ session.title }}</q-item-label>
+            </q-item>
+          </q-list>
+        </div>
+      </div>
+    </div>
+  </script>
+
+  <script type="text/x-template" id="v-program-speakers">
+    <div v-if="contents">
+      <h5 class="q-mt-none q-mb-lg">Invited speakers</h5>
+      <marked :text="contents['speakers'].value" class="people-marked" />
+    </div>
+  </script>
+
+  <script type="text/x-template" id="v-program-workshops">
+    <div v-if="contents">
+      <h5 class="q-mt-none q-mb-lg">Introduction workshops</h5>
+      <marked :text="contents['program.workshops'].value" />
+      <div class="row q-col-gutter-lg q-mt-lg">
+        <div v-for="workshop in workshops" class="col-12">
+          <h6 class="q-mt-none q-mb-md">{{ workshop.title }}</h6>
+          <q-chip outline color="grey-8" text-color="white" icon="event" class="float-right q-ml-lg q-mb-md">
+            {{ workshop.startAt.format('MMM D') }}
+          </q-chip>
+          <marked :text="workshop.summary" />
+        </div>
     </div>
   </script>
 
@@ -191,13 +228,6 @@
           </tr>
         </tbody>
       </q-markup-table>
-    </div>
-  </script>
-
-  <script type="text/x-template" id="v-speakers">
-    <div v-if="contents">
-      <h5 class="q-mt-none q-mb-lg">Invited speakers</h5>
-      <marked :text="contents['speakers'].value" class="people-marked" />
     </div>
   </script>
 
