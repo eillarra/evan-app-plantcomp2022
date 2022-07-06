@@ -94,8 +94,8 @@
         <span>{{ event.name }}</span>
       </h5>
       <h4 v-else class="q-mt-sm q-mb-none">{{ event.name }}</h4>
-      <h5 class="text-body2 q-mt-xs q-mb-xl">{{ event.full_name }}<br>
-         {{ event_dates }}, {{ event.city }}, {{ event.country.name }}</h5>
+      <h5 class="text-body1 q-mt-xs q-mb-xl text-weight-medium">{{ event.full_name }}<br>
+         <strong class="text-weight-bold">{{ event_dates }}</strong>, {{ event.city }}, {{ event.country.name }}</h5>
       <div is="router-view"></div>
     </div>
   </div>
@@ -108,14 +108,14 @@
   <script type="text/x-template" id="v-index">
     <div v-if="event">
       <div class="row q-mb-lg" :class="{'q-col-gutter-y-md q-col-gutter-x-xl': $q.screen.gt.sm, 'q-col-gutter-md': $q.screen.lt.md}">
-        <div class="col-12 col-md-6">
+        <div class="col-12 col-md-7 col-lg-8">
           <marked :text="event.presentation" />
         </div>
-        <div class="col-12 col-md-6">
+        <div class="col-12 col-md-5 col-lg-4 text-body2">
           <blockquote v-if="dates.length">
             <strong>Important dates</strong>
             <ul class="q-pl-md">
-              <li v-for="date in dates">{{ date.formatted }}: {{ date.label }}</li>
+              <li v-for="date in dates"><span class="text-weight-medium">{{ date.formatted }}:</span> {{ date.label }}</li>
             </ul>
           </blockquote>
         </div>
@@ -129,14 +129,20 @@
   <script type="text/x-template" id="v-abstracts">
     <div v-if="contents">
       <h5 class="q-mt-none q-mb-lg">Abstract submission</h5>
-      <q-banner v-if="event.is_open_for_abstract_submission" rounded inline-actions class="bg-yellow-2 text-dark q-mt-lg q-mb-xl">
+      <q-banner v-if="event.is_open_for_abstract_submission" rounded inline-actions class="bg-light-green-1 text-dark q-my-lg">
         <template v-slot:avatar>
-          <q-icon name="schedule_send" />
+          <q-icon name="schedule_send" color="light-green-8" />
         </template>
         Submission deadline: <strong>{{ event.abstractSubmissionDeadline }}</strong>
         <template v-slot:action>
-          <q-btn flat color="orange-8" label="Submit abstract" type="a" target="_blank" rel="noopener" :href="event.abstract_url" />
+          <q-btn flat color="light-green-8" label="Submit abstract" type="a" target="_blank" rel="noopener" :href="event.abstract_url" />
         </template>
+      </q-banner>
+      <q-banner v-else rounded inline-actions class="bg-orange-1 text-dark q-my-lg">
+        <template v-slot:avatar>
+          <q-icon name="highlight_off" color="orange-3" />
+        </template>
+        Abstract submission is currently closed.
       </q-banner>
       <marked :text="contents['abstract_submission'].value" />
     </div>
@@ -201,14 +207,14 @@
       <h5 class="q-mt-none q-mb-lg">Registration</h5>
       <q-banner rounded inline-actions class="bg-light-green-1 text-dark q-my-lg rounded-borders">
         <template v-slot:avatar>
-          <q-icon name="pending_actions" />
+          <q-icon name="pending_actions" color="light-green-8" />
         </template>
         <span v-if="event.is_open_for_registration">
           Early registration deadline: <strong>{{ event.registrationEarlyDeadline }}</strong>
         </span>
-        <span>Registrations will open on <strong>{{ event.registration_start_date }}</strong></span>
+        <span v-else>Registrations will open on <strong>{{ event.registration_start_date }}</strong></span>
         <template v-if="event.is_open_for_registration" v-slot:action>
-          <q-btn flat color="orange-8" label="Register" type="a" target="_blank" rel="noopener" :href="event.registration_url" />
+          <q-btn flat color="light-green-8" label="Register" type="a" target="_blank" rel="noopener" :href="event.registration_url" />
         </template>
       </q-banner>
       <marked :text="contents['registration'].value" />
