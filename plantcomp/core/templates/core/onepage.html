@@ -45,7 +45,7 @@
           <q-item-section>Workshops</q-item-section>
         </q-item>
         <q-separator class="q-my-md bg-white"></q-separator>
-        <!--<q-item clickable :to="{name: 'venue'}" exact active-class="text-primary">
+        <q-item clickable :to="{name: 'venue'}" exact active-class="text-primary">
           <q-item-section avatar><q-icon name="place"></q-icon></q-item-section>
           <q-item-section>Venue</q-item-section>
         </q-item>
@@ -56,7 +56,7 @@
         <q-item clickable :to="{name: 'venue-transportation'}" exact active-class="text-primary">
           <q-item-section avatar><q-icon name="tram"></q-icon></q-item-section>
           <q-item-section>Transportation</q-item-section>
-        </q-item>-->
+        </q-item>
         <q-item clickable tag="a" href="https://visit.gent.be/en/good-know/practical-information/why-ghent" target="_blank">
           <q-item-section avatar><q-icon name="holiday_village"></q-icon></q-item-section>
           <q-item-section>About Ghent</q-item-section>
@@ -247,10 +247,10 @@
   <script type="text/x-template" id="v-venue">
     <div v-if="venue">
       <h5 class="q-mt-none q-mb-lg">Venue: {{ venue.name }}</h5>
-      <q-btn v-if="venue.gmaps" unelevated type="a" :href="venue.gmaps" target="_blank" rel="noopener" color="orange-8" label="View on Google Maps" class="float-right q-ml-lg q-mb-lg"></q-btn>
+      <q-btn v-if="venue.gmaps" outline type="a" :href="venue.gmaps" target="_blank" rel="noopener" color="primary" label="View on Google Maps" class="float-right q-ml-lg q-mb-lg"></q-btn>
       <marked :text="venue.presentation" class="q-mb-xl" />
       <q-responsive :ratio="($q.screen.lt.md) ? (1/1) : (2/1)">
-        <q-img src="{% endraw %}{{ url_for('static', filename='images/het-pand--patio.jpg') }}{% raw %}" class="rounded-borders" />
+        <q-img src="{% endraw %}{{ url_for('static', filename='images/de-krook.jpg') }}{% raw %}" class="rounded-borders" />
       </q-responsive>
     </div>
   </script>
@@ -263,11 +263,11 @@
           <marked :text="contents['venue.accommodation'].value" />
         </div>
         <div class="col-12 col-md-5">
-          <q-btn unelevated type="a" href="https://visit.gent.be/en/overnight-stay" target="_blank" rel="noopener" color="orange-8" label="More info at visit.gent" class="full-width" />
+          <q-btn outline type="a" href="https://visit.gent.be/en/overnight-stay" target="_blank" rel="noopener" color="primary" label="More info at visit.gent" class="full-width" />
         </div>
       </div>
       <q-responsive :ratio="2/1">
-        <iframe src="https://www.google.com/maps/d/embed?mid=1vwYDe9SWobnWHuF4lhEU0fFkyyqYSojs" width="640" height="480" class="no-border rounded-borders"></iframe>
+        <iframe src="https://www.google.com/maps/d/embed?mid=1BYF5e5fV7JUjB3iOUk9hUtGyIcXGVyU" width="640" height="480" class="no-border rounded-borders"></iframe>
       </q-responsive>
     </div>
   </script>
@@ -280,7 +280,7 @@
           <marked :text="contents['venue.transportation'].value" />
         </div>
         <div class="col-12 col-md-5">
-          <q-btn unelevated type="a" href="https://visit.gent.be/en/good-know/practical-information/how-reach-ghent" target="_blank" rel="noopener" color="orange-8" label="More info at visit.gent" class="full-width" />
+          <q-btn outline type="a" href="https://visit.gent.be/en/good-know/practical-information/how-reach-ghent" target="_blank" rel="noopener" color="primary" label="More info at visit.gent" class="full-width" />
           <q-responsive :ratio="1/1" class="q-mt-xl">
             <q-img src="{% endraw %}{{ url_for('static', filename='images/transport.jpg') }}{% raw %}" class="rounded-borders" />
           </q-responsive>
