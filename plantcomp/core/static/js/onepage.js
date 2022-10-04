@@ -181,7 +181,7 @@ var RegistrationView = {
 var VenueView = {
   template: '#v-venue',
   computed: _.extend(
-    Vuex.mapState(['event']), {
+    Vuex.mapState(['event', 'contents']), {
     venue: function () {
       if (!this.event) return null;
       return _.findWhere(this.event.venues, {is_main: true});

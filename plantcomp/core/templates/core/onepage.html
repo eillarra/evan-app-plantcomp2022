@@ -248,8 +248,9 @@
     <div v-if="venue">
       <h5 class="q-mt-none q-mb-lg">Venue: {{ venue.name }}</h5>
       <q-btn v-if="venue.gmaps" outline type="a" :href="venue.gmaps" target="_blank" rel="noopener" color="primary" label="View on Google Maps" class="float-right q-ml-lg q-mb-lg"></q-btn>
-      <marked :text="venue.presentation" class="q-mb-xl" />
-      <q-responsive :ratio="($q.screen.lt.md) ? (1/1) : (2/1)">
+      <marked :text="venue.presentation" class="q-mb-lg" />
+      <marked :text="contents['venue.reach'].value" class="q-mb-lg" />
+      <q-responsive :ratio="($q.screen.lt.md) ? (1/1) : (2/1)" class="q-mt-xl">
         <q-img src="{% endraw %}{{ url_for('static', filename='images/de-krook.jpg') }}{% raw %}" class="rounded-borders" />
       </q-responsive>
     </div>
