@@ -55,6 +55,10 @@ var Store = new Vuex.Store({
         }
         res.data.sessions.map(function (obj) {
           obj.startAt = getMoment(obj.start_at);
+          obj.files.map(function (f) {
+            f.name = f.url.split('/').pop();
+            return f;
+          });
           return obj;
         });
         state.event = res.data;
@@ -86,6 +90,7 @@ var IndexView = {
             'month': 'MMM Y'
           }[d.format] || 'MMMM Y');
         }
+        d.isPast = moment().isAfter(d.end_date) || moment().isAfter(d.start_date);
         return d;
       }).sort(function (a, b) {
         return a.startDate.diff(b.startDate);
@@ -126,6 +131,11 @@ var OrganisersView = {
   computed: Vuex.mapState(['event', 'contents'])
 };
 
+var PhotosView = {
+  template: '#v-photos',
+  computed: Vuex.mapState(['event', 'contents'])
+};
+
 var ProgramView = {
   template: '#v-program',
   computed: _.extend(
@@ -142,7 +152,16 @@ var ProgramView = {
 
 var ProgramSpeakersView = {
   template: '#v-program-speakers',
-  computed: Vuex.mapState(['event', 'contents'])
+  computed: _.extend(
+    Vuex.mapState(['event', 'contents']), {
+    keynotes: function () {
+      if (!this.event || !this.event.sessions.length) return [];
+
+      return this.event.sessions.filter(function (obj) {
+        return obj.track == 16;
+      });
+    }
+  })
 };
 
 var ProgramWorkshopsView = {
@@ -224,6 +243,12 @@ var Router = new VueRouter({
       path: '/organisers/',
       pathToRegexpOptions: {strict: true},
       component: OrganisersView
+    },
+    {
+      name: 'photos',
+      path: '/photos/',
+      pathToRegexpOptions: {strict: true},
+      component: PhotosView
     },
     {
       name: 'program',

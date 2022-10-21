@@ -67,6 +67,10 @@
           <q-item-section avatar><q-icon name="groups"></q-icon></q-item-section>
           <q-item-section>Organisers</q-item-section>
         </q-item>
+        <q-item clickable :to="{name: 'photos'}" exact active-class="text-primary">
+          <q-item-section avatar><q-icon name="crop_original"></q-icon></q-item-section>
+          <q-item-section>Photos</q-item-section>
+        </q-item>
       </q-list>
     </q-scroll-area>
   </q-drawer>
@@ -115,7 +119,7 @@
           <blockquote v-if="dates.length">
             <strong>Important dates</strong>
             <ul class="q-pl-md">
-              <li v-for="date in dates"><span class="text-weight-medium">{{ date.formatted }}:</span> {{ date.label }}</li>
+              <li v-for="date in dates"><span class="text-weight-medium" :class="{'text-strike': date.isPast}">{{ date.formatted }}:</span> {{ date.label }}</li>
             </ul>
           </blockquote>
         </div>
@@ -163,6 +167,20 @@
     </div>
   </script>
 
+  <script type="text/x-template" id="v-photos">
+    <div v-if="contents">
+      <h5 class="q-mt-none q-mb-lg">Photos</h5>
+      <marked :text="contents['photos'].value" class="people-marked" />
+      <div class="row q-col-gutter-md">
+        <div v-for="photo in contents['photos'].files" class="col-12 col-md-6">
+          <a :href="photo.url" target="_blank">
+            <q-img :src="photo.url" :ratio="16/9" class="rounded-borders full-width" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </script>
+
   <script type="text/x-template" id="v-program">
     <div v-if="event && contents">
       <h5 class="q-mt-none q-mb-lg">Program</h5>
@@ -183,7 +201,20 @@
   <script type="text/x-template" id="v-program-speakers">
     <div v-if="contents">
       <h5 class="q-mt-none q-mb-lg">Invited speakers</h5>
-      <marked :text="contents['speakers'].value" class="people-marked" />
+      <div class="row q-col-gutter-lg q-mt-lg">
+        <div v-for="keynote in keynotes" class="col-12">
+          <h6 class="q-mt-none q-mb-md">{{ keynote.title }}</h6>
+          <marked :text="keynote.summary" class="people-marked" />
+          <q-list v-if="keynote.files.length" dense class="text-caption">
+            <q-item v-for="file in keynote.files" clickable v-ripple tag="a" :href="file.url" target="_blank">
+              <q-item-section avatar>
+                <q-icon size="xs" name="file_present" />
+              </q-item-section>
+              <q-item-section>{{ file.name }}</q-item-section>
+            </q-item>
+          </q-list>
+        </div>
+      </div>
     </div>
   </script>
 
@@ -198,6 +229,14 @@
             {{ workshop.startAt.format('MMM D') }}
           </q-chip>
           <marked :text="workshop.summary" />
+          <q-list v-if="workshop.files.length" dense class="text-caption">
+            <q-item v-for="file in workshop.files" clickable v-ripple tag="a" :href="file.url" target="_blank">
+              <q-item-section avatar>
+                <q-icon size="xs" name="file_present" />
+              </q-item-section>
+              <q-item-section>{{ file.name }}</q-item-section>
+            </q-item>
+          </q-list>
         </div>
     </div>
   </script>
