@@ -1,0 +1,26 @@
+{
+  "id": 53,
+  "files": [],
+  "rel_files": "https://evan.ugent.be/api/v1/rel/32/53/files/",
+  "self": "/data/sessions/53.json",
+  "subsessions": [],
+  "slug": "workshop-1-modelling-plants-using-the-julia-language",
+  "start_at": "2022-10-10T14:30:00+02:00",
+  "end_at": "2022-10-10T17:00:00+02:00",
+  "code": null,
+  "title": "Workshop 1:  Modelling Plants Using the Julia Language",
+  "description": "_Organiser: Michiel Stock and Maxime Van Haeverbeke_\n\nBotanists, breeders, and ecologists increasingly use mathematical models to characterise plant growth, development, and behaviour qualitatively. In this workshop, we will introduce some general modelling paradigms applied to plant science. Specifically, we will explore differential equations and stochastic or Bayesian modelling. We show that we can fit mechanistic models to concrete datasets by combining these paradigms. This hands-on workshop will use interactive notebooks in the powerful Julia language. The workshop is introductory, requiring no prior knowledge of the models or Julia. The source code for this workshop is available on [GitHub](https://github.com/MichielStock/PlantCompJuliaTutorial).",
+  "program": "",
+  "max_attendees": 0,
+  "extra_attendees_fee": 0,
+  "is_private": false,
+  "is_social_event": false,
+  "extra_data": {
+    "committees": [],
+    "important_dates": []
+  },
+  "updated_at": "2025-02-03T08:57:35.397768+01:00",
+  "track": 17,
+  "room": null,
+  "topics": []
+}

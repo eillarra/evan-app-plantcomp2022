@@ -1,0 +1,26 @@
+{
+  "id": 56,
+  "files": [],
+  "rel_files": "https://evan.ugent.be/api/v1/rel/32/56/files/",
+  "self": "/data/sessions/56.json",
+  "subsessions": [],
+  "slug": "conference-dinner-at-alix",
+  "start_at": "2022-10-10T19:00:00+02:00",
+  "end_at": "2022-10-10T23:00:00+02:00",
+  "code": null,
+  "title": "Conference dinner at Alix",
+  "description": "Alix is a restaurant in the centre of Ghent, serving contemporary Belgian cuisine with a twist. The dinner will be inside a 19th century greenhouse, surrounded by a green private garden. This combination of historic architecture and greenery forms the ideal setting for the PlantComp conference dinner.",
+  "program": "",
+  "max_attendees": 0,
+  "extra_attendees_fee": 0,
+  "is_private": false,
+  "is_social_event": true,
+  "extra_data": {
+    "committees": [],
+    "important_dates": []
+  },
+  "updated_at": "2025-02-03T08:57:35.408539+01:00",
+  "track": null,
+  "room": null,
+  "topics": []
+}

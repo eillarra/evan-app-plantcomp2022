@@ -1,0 +1,26 @@
+{
+  "id": 54,
+  "files": [],
+  "rel_files": "https://evan.ugent.be/api/v1/rel/32/54/files/",
+  "self": "/data/sessions/54.json",
+  "subsessions": [],
+  "slug": "workshop-2-microcontroller-based-sensor-interfacing-and-data-acquisition",
+  "start_at": "2022-10-10T14:30:00+02:00",
+  "end_at": "2022-10-10T17:00:00+02:00",
+  "code": null,
+  "title": "Workshop 2: Microcontroller-based Sensor Interfacing and Data Acquisition",
+  "description": "_Organisers: Olivier Pieters and Francis wyffels_\n\nCommercial data acquisition systems are accurate, but expensive, thus the amount of sensors is typically limited. Modern microcontroller platforms with wide support (e.g. Arduino) can be used as an alternative to interface a wide range of analogue and digital sensors. In this workshop we open this black box and show how microcontroller platforms work and how they can be used to obtain environmental sensor data. You can the instructions and example code for this workshop on [GitHub](https://github.com/opieters/PlantComp2022-workshop-2).",
+  "program": "",
+  "max_attendees": 0,
+  "extra_attendees_fee": 0,
+  "is_private": false,
+  "is_social_event": false,
+  "extra_data": {
+    "committees": [],
+    "important_dates": []
+  },
+  "updated_at": "2025-02-03T08:57:35.402711+01:00",
+  "track": 17,
+  "room": null,
+  "topics": []
+}

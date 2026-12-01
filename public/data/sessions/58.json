@@ -1,0 +1,26 @@
+{
+  "id": 58,
+  "files": [],
+  "rel_files": "https://evan.ugent.be/api/v1/rel/32/58/files/",
+  "self": "/data/sessions/58.json",
+  "subsessions": [],
+  "slug": "keynote-2-laura-moody",
+  "start_at": "2022-10-11T13:30:00+02:00",
+  "end_at": "2022-10-11T14:30:00+02:00",
+  "code": null,
+  "title": "Keynote 2: Laura Moody",
+  "description": "![](/data/media/laura_moody.png) \n**Laura Moody** is a Royal Society University Research Fellow based in the Department of Plant Sciences at the University of Oxford. The aim of Laura’s research is to define the genetic interaction network underpinning the 2-dimensional (2D) to 3-dimensional (3D) growth transition in plants. 3D growth is an invariable and pivotal feature of all land plants, but most develop in a way that precludes genetic investigation of 2D to 3D growth transitions because the transition is essential for embryo viability. Laura’s group use P. patens as an experimental system to overcome this limitation because mutants of P. patens that exhibit perturbed 3D growth would not be lethal because they can grow in 2D indefinitely. Her group have isolated exciting mutants with perturbations in the establishment and/or maintenance of 3D growth and have identified several novel regulators of the 2D to 3D growth transition.",
+  "program": "",
+  "max_attendees": 0,
+  "extra_attendees_fee": 0,
+  "is_private": false,
+  "is_social_event": false,
+  "extra_data": {
+    "committees": [],
+    "important_dates": []
+  },
+  "updated_at": "2025-02-03T08:57:35.445303+01:00",
+  "track": 16,
+  "room": null,
+  "topics": []
+}

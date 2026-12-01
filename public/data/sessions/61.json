@@ -1,0 +1,26 @@
+{
+  "id": 61,
+  "files": [],
+  "rel_files": "https://evan.ugent.be/api/v1/rel/32/61/files/",
+  "self": "/data/sessions/61.json",
+  "subsessions": [],
+  "slug": "workshop-4-greenhouse-climate-control",
+  "start_at": "2022-10-11T09:30:00+02:00",
+  "end_at": "2022-10-11T12:00:00+02:00",
+  "code": null,
+  "title": "Workshop 4: Greenhouse Climate Control",
+  "description": "_Organisers: Feije de Zwart & Xu Zhang_\n\nGreenhouse horticulture aims to establish the best suitable growing environment for commercial plant production. Commercial plant production implies that the building and its control needs to be cost-effective. In this workshop, insights are provided on how horticultural industry is meeting these compromises.\nDue to the physical limitations that result from such compromises, the inside climate is often only partially controllable. Therefore it needs steering skills from growers or from automated systems to navigate the crop development towards a favourable trajectory while keeping an eye on the expenses on inputs (energy, CO2). Wageningen University and Research has developed an extensive, accurate and close to practice simulation model for the greenhouse system which is capable of evaluating the consequences of decisions. In three autonomous greenhouse challenges, organised in the past year, this model has been used by AI-algorithms to find effective relations between control and result.\n\nIn this workshop, an overview will be given of modern greenhouses with respect to their physical properties and limitations. Attendees can have a hands on experience with a model that describes these processes. Furthermore, a few examples of AI-application with this model are presented.\n\nTry the model out for yourself until Friday 15/10 on the website [https://www.digigreenhouse.wur.nl/KasproAgros/](https://www.digigreenhouse.wur.nl/KasproAgros/) using the token `key='Ghent_001_FdZ';`.",
+  "program": "",
+  "max_attendees": 0,
+  "extra_attendees_fee": 0,
+  "is_private": false,
+  "is_social_event": false,
+  "extra_data": {
+    "committees": [],
+    "important_dates": []
+  },
+  "updated_at": "2025-02-03T08:57:35.487641+01:00",
+  "track": 17,
+  "room": null,
+  "topics": []
+}

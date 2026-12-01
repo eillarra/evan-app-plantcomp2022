@@ -1,0 +1,8 @@
+legacy
+evan-kit
+dist
+node_modules
+public/data
+.vscode
+.yarn
+yarn.lock

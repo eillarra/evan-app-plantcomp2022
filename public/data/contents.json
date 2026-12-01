@@ -1,0 +1,415 @@
+[
+  {
+    "id": 10,
+    "files": [],
+    "rel_files": "https://evan.ugent.be/api/v1/rel/22/10/files/",
+    "self": "https://evan.ugent.be/api/v1/contents/10/",
+    "key": "abstracts.easychair_account",
+    "value": "An EasyChair account is required to submit your abstract. In case you do not yet have an account, you can [sign up on this page](https://easychair.org/conferences/?conf=plantcomp2020) by clicking the link \"Create an account\".",
+    "config": {
+      "markdown": true
+    }
+  },
+  {
+    "id": 12,
+    "files": [],
+    "rel_files": "https://evan.ugent.be/api/v1/rel/22/12/files/",
+    "self": "https://evan.ugent.be/api/v1/contents/12/",
+    "key": "abstracts.easychair_cta",
+    "value": "Send your paper in PDF format to [**EasyChair**](https://easychair.org/conferences/?conf=plantcomp2020).\n\n<a href=\"https://easychair.org/conferences/?conf=plantcomp2020\" class=\"btn btn-primary\">EasyChair</a>",
+    "config": {
+      "markdown": true
+    }
+  },
+  {
+    "id": 2,
+    "files": [
+      {
+        "id": 59,
+        "self": "https://evan.ugent.be/api/v1/rel/22/2/files/59/",
+        "visibility": "public",
+        "file": "/data/media/template.docx",
+        "description": "",
+        "tags": []
+      },
+      {
+        "id": 60,
+        "self": "https://evan.ugent.be/api/v1/rel/22/2/files/60/",
+        "visibility": "public",
+        "file": "/data/media/latex.zip",
+        "description": "",
+        "tags": []
+      }
+    ],
+    "rel_files": "https://evan.ugent.be/api/v1/rel/22/2/files/",
+    "self": "https://evan.ugent.be/api/v1/contents/2/",
+    "key": "abstract_submission",
+    "value": "We welcome the submission of extended abstracts (approximately 4 pages) reporting studies that provide insight into plants\u2019 functions, and their interactions with the environment, reports on plant sensors with novel ways to observe the plant's state, and mathematical and data driven models of plant processes and behaviours.\n\nThe extended abstract should be in English and has to be submitted in PDF format. You can download the Microsoft Word template [here](/data/media/template.docx) and the LaTeX template [here](/data/media/latex.zip). In case you want to write your abstract in a different environment, this is also possible as long as you adhere to the style guide:\n\n- Bibliography: Chicago or Frontiers In Plant Science style\n- Font: Times New Roman at 12pt\n- Margins of 2.25cm (see templates)\n- The logo of the conference must be included at the top of the first page (1.3cm high). \n- Page limit: 4 pages\n\nSelected submissions will present their work in flash-presentation format (approx. 3 minute pitch) and using a poster during one of the two lunch sessions.",
+    "config": {
+      "markdown": true,
+      "file_uploader": {
+        "label": "Upload templates",
+        "accept": ".docx, .zip, .png",
+        "max_files": 9
+      }
+    }
+  },
+  {
+    "id": 39,
+    "files": [],
+    "rel_files": "https://evan.ugent.be/api/v1/rel/22/39/files/",
+    "self": "https://evan.ugent.be/api/v1/contents/39/",
+    "key": "frontiers",
+    "value": "Participants are encouraged to extend their abstract for submission in a [special issue in Frontiers in Plant Science](https://www.frontiersin.org/research-topics/33554/plant-sensing-and-computing---plantcomp-2022) by the end of March 2023. Though this special issue, they will be able to reach a broader audience. Moreover, the timeline also enables participants to complete their studies and analysis.\n\n[Frontiers in Plant Science](https://www.frontiersin.org/journals/plant-science#) is a leading journal in the interdisciplinary field of plant sciences, publishing peer-reviewed research that seeks to advance our understanding of fundamental processes in plants. Plant science is extremely interdisciplinary, reaching from crop molecular genetics, cell biology, and physiology to ecology, evolution and plant pathogens. It uses the latest developments in computer science, optics, molecular biology, biochemistry, and genomics to address challenges at the cellular level, within whole plants, and into ecosystems; it explores the form, function, metabolism, growth, development, diversity, reproduction, evolution, and their interactions with the environment and other organisms throughout the biosphere.",
+    "config": {
+      "markdown": true
+    }
+  },
+  {
+    "id": 38,
+    "files": [
+      {
+        "id": 15,
+        "self": "https://evan.ugent.be/api/v1/rel/22/38/files/15/",
+        "visibility": "public",
+        "file": "/data/media/tom.jpg",
+        "description": "",
+        "tags": []
+      },
+      {
+        "id": 79,
+        "self": "https://evan.ugent.be/api/v1/rel/22/38/files/79/",
+        "visibility": "public",
+        "file": "/data/media/tom3.png",
+        "description": "",
+        "tags": []
+      },
+      {
+        "id": 61,
+        "self": "https://evan.ugent.be/api/v1/rel/22/38/files/61/",
+        "visibility": "public",
+        "file": "/data/media/renske-small.jpg",
+        "description": "",
+        "tags": []
+      },
+      {
+        "id": 57,
+        "self": "https://evan.ugent.be/api/v1/rel/22/38/files/57/",
+        "visibility": "public",
+        "file": "/data/media/olivier_pieters.jpg",
+        "description": "",
+        "tags": []
+      },
+      {
+        "id": 16,
+        "self": "https://evan.ugent.be/api/v1/rel/22/38/files/16/",
+        "visibility": "public",
+        "file": "/data/media/michiel.jpg",
+        "description": "",
+        "tags": []
+      },
+      {
+        "id": 14,
+        "self": "https://evan.ugent.be/api/v1/rel/22/38/files/14/",
+        "visibility": "public",
+        "file": "/data/media/francis.jpg",
+        "description": "",
+        "tags": []
+      },
+      {
+        "id": 62,
+        "self": "https://evan.ugent.be/api/v1/rel/22/38/files/62/",
+        "visibility": "public",
+        "file": "/data/media/xu-small.png",
+        "description": "",
+        "tags": []
+      }
+    ],
+    "rel_files": "https://evan.ugent.be/api/v1/rel/22/38/files/",
+    "self": "https://evan.ugent.be/api/v1/contents/38/",
+    "key": "organisers",
+    "value": "![](/data/media/tom3.png)\n**Tom De Swaef** _(ILVO - Plant Sciences Unit)_ is a senior scientist working on functional-structural plant and crop models (FSPM) to study genotype-by-environment-by-management interactions with a particular focus on plant water relations. By using these highly detailed models, he aims to better support plant breeding and crop management practices.\n\n![](/data/media/michiel.jpg)\n**Michiel Stock** _(Ghent University - KERMIT & Biobix)_ is a postdoctoral researcher interested in machine learning methods for modelling interactions between molecules, microorganisms, plants and animals. He aims to spread the use of computational intelligence in the diverse subdisciplines of bioscience engineering.\n\n![](/data/media/francis.jpg)\n**Francis wyffels** _(Ghent University - imec - IDLab-AIRO)_ is a professor with expertise in machine learning and robotics. In his research, the link between (robot) morphology, control and perception are central. In the context of unconventional computing, he transfers these ideas to plants. Furthermore, he strongly believes in dissemination activities. Through international projects with students, teachers and schools, he wants to ensure a more realistic perspective on what robotics can achieve and reduce the almost innate fear for robotics.\n\n![](/data/media/olivier_pieters.jpg)\n**Olivier Pieters** _(Ghent University - imec - IDLab-AIRO)_ is a postdoctoral researcher interested in unconventional computing with plants, machine learning and embedded electronics. By means of innovative sensing technologies and data processing, he hopes to use plants as active parts control systems and to help phenotyping advance towards a better understanding of plant responses.\n\n![](/data/media/renske-small.jpg)\n**Renske Landeweert** _(imec OnePlanet Research Center & imec-NL)_ is the program manager for agriculture and food. She has a background in biology, plant physiology and plant health diagnostics and has a strong focus on the implementation of innovative solutions in agricultural processes. She likes to see her activities contributing to the next level of data driven agriculture, improving the sustainability of food production systems.  \n\n\n![](/data/media/xu-small.png)\n**Xu Zhang** _(OnePlanet Research Center & imec-NL)_ is a sensing and algorithm researcher for agriculture and food. He has a background in photonics and biomedical optics. In his recent work, he is devoted to elevate the level of intelligence and deepen the insight of plant status. He hope to bridge the agriculture domain knowledge with novel sensing technologies and smart algorithms and believes that technologies can help to produce more with less.",
+    "config": {
+      "markdown": true,
+      "file_uploader": {
+        "label": "Upload organiser photos",
+        "accept": ".jpg, image/*",
+        "max_files": 99
+      }
+    }
+  },
+  {
+    "id": 50,
+    "files": [
+      {
+        "id": 95,
+        "self": "https://evan.ugent.be/api/v1/rel/22/50/files/95/",
+        "visibility": "public",
+        "file": "/data/media/dscf7418.jpg",
+        "description": "",
+        "tags": []
+      },
+      {
+        "id": 94,
+        "self": "https://evan.ugent.be/api/v1/rel/22/50/files/94/",
+        "visibility": "public",
+        "file": "/data/media/dscf7413.jpg",
+        "description": "",
+        "tags": []
+      },
+      {
+        "id": 93,
+        "self": "https://evan.ugent.be/api/v1/rel/22/50/files/93/",
+        "visibility": "public",
+        "file": "/data/media/whatsapp-image-2022-10-11-at-9.15.55-pm.jpeg",
+        "description": "",
+        "tags": []
+      },
+      {
+        "id": 92,
+        "self": "https://evan.ugent.be/api/v1/rel/22/50/files/92/",
+        "visibility": "public",
+        "file": "/data/media/dscf7516.jpg",
+        "description": "",
+        "tags": []
+      },
+      {
+        "id": 91,
+        "self": "https://evan.ugent.be/api/v1/rel/22/50/files/91/",
+        "visibility": "public",
+        "file": "/data/media/dscf7512.jpg",
+        "description": "",
+        "tags": []
+      },
+      {
+        "id": 90,
+        "self": "https://evan.ugent.be/api/v1/rel/22/50/files/90/",
+        "visibility": "public",
+        "file": "/data/media/dscf7510.jpg",
+        "description": "",
+        "tags": []
+      },
+      {
+        "id": 89,
+        "self": "https://evan.ugent.be/api/v1/rel/22/50/files/89/",
+        "visibility": "public",
+        "file": "/data/media/dscf7507.jpg",
+        "description": "",
+        "tags": []
+      },
+      {
+        "id": 88,
+        "self": "https://evan.ugent.be/api/v1/rel/22/50/files/88/",
+        "visibility": "public",
+        "file": "/data/media/dscf7505.jpg",
+        "description": "",
+        "tags": []
+      },
+      {
+        "id": 87,
+        "self": "https://evan.ugent.be/api/v1/rel/22/50/files/87/",
+        "visibility": "public",
+        "file": "/data/media/dscf7470.jpg",
+        "description": "",
+        "tags": []
+      },
+      {
+        "id": 86,
+        "self": "https://evan.ugent.be/api/v1/rel/22/50/files/86/",
+        "visibility": "public",
+        "file": "/data/media/dscf7448.jpg",
+        "description": "",
+        "tags": []
+      },
+      {
+        "id": 85,
+        "self": "https://evan.ugent.be/api/v1/rel/22/50/files/85/",
+        "visibility": "public",
+        "file": "/data/media/dscf7443.jpg",
+        "description": "",
+        "tags": []
+      },
+      {
+        "id": 84,
+        "self": "https://evan.ugent.be/api/v1/rel/22/50/files/84/",
+        "visibility": "public",
+        "file": "/data/media/dscf7422.jpg",
+        "description": "",
+        "tags": []
+      },
+      {
+        "id": 83,
+        "self": "https://evan.ugent.be/api/v1/rel/22/50/files/83/",
+        "visibility": "public",
+        "file": "/data/media/dscf7395.jpg",
+        "description": "",
+        "tags": []
+      },
+      {
+        "id": 82,
+        "self": "https://evan.ugent.be/api/v1/rel/22/50/files/82/",
+        "visibility": "public",
+        "file": "/data/media/dscf7391.jpg",
+        "description": "",
+        "tags": []
+      },
+      {
+        "id": 81,
+        "self": "https://evan.ugent.be/api/v1/rel/22/50/files/81/",
+        "visibility": "public",
+        "file": "/data/media/dsc08988.jpg",
+        "description": "",
+        "tags": []
+      },
+      {
+        "id": 80,
+        "self": "https://evan.ugent.be/api/v1/rel/22/50/files/80/",
+        "visibility": "public",
+        "file": "/data/media/dsc08931.jpg",
+        "description": "",
+        "tags": []
+      }
+    ],
+    "rel_files": "https://evan.ugent.be/api/v1/rel/22/50/files/",
+    "self": "https://evan.ugent.be/api/v1/contents/50/",
+    "key": "photos",
+    "value": "",
+    "config": {
+      "markdown": true,
+      "file_uploader": {
+        "label": "Upload photos",
+        "accept": ".jpg, image/*",
+        "max_files": 16
+      }
+    }
+  },
+  {
+    "id": 3,
+    "files": [],
+    "rel_files": "https://evan.ugent.be/api/v1/rel/22/3/files/",
+    "self": "https://evan.ugent.be/api/v1/contents/3/",
+    "key": "program.intro",
+    "value": "Participants will be able to subscribe to two introductory workshops on various topics within the scope of plant sensing and computing. In relation to the interdisciplinary setup of this event, participants are encouraged to participate in workshops outside their domain.\n\nEach participant is also expected to present their work in a flash presentation format. There will also be two poster sessions during lunch to enable more in-depth discussions.\n\nA conference dinner will be organised at the end of the first day at Alix, a restaurant in the centre of Ghent that serves contemporary Belgian cuisine with a twist. The dinner will be inside a 19th century greenhouse, surrounded by a green private garden. This combination of historic architecture and greenery forms the ideal setting for the PlantComp conference dinner.",
+    "config": {
+      "markdown": true
+    }
+  },
+  {
+    "id": 40,
+    "files": [],
+    "rel_files": "https://evan.ugent.be/api/v1/rel/22/40/files/",
+    "self": "https://evan.ugent.be/api/v1/contents/40/",
+    "key": "program.workshops",
+    "value": "Participants will be able to subscribe to two introductory workshops on various topics within the scope of plant sensing and computing. In relation to the interdisciplinary setup of this event, participants are encouraged to participate in workshops outside their domain.",
+    "config": {
+      "markdown": true
+    }
+  },
+  {
+    "id": 37,
+    "files": [],
+    "rel_files": "https://evan.ugent.be/api/v1/rel/22/37/files/",
+    "self": "https://evan.ugent.be/api/v1/contents/37/",
+    "key": "registration",
+    "value": "The fee includes food, drinks and access to the workshop as well as the conference dinner. In order to qualify as a student a copy of your student card must be provided upon registration. \n\nIn case of food allergies, intolerances or special dietary needs, please indicate it on your Evan account profile upon registration.",
+    "config": {
+      "markdown": true
+    }
+  },
+  {
+    "id": 13,
+    "files": [
+      {
+        "id": 74,
+        "self": "https://evan.ugent.be/api/v1/rel/22/13/files/74/",
+        "visibility": "public",
+        "file": "/data/media/laura_moody.png",
+        "description": "",
+        "tags": []
+      },
+      {
+        "id": 68,
+        "self": "https://evan.ugent.be/api/v1/rel/22/13/files/68/",
+        "visibility": "public",
+        "file": "/data/media/leo.jpg",
+        "description": "",
+        "tags": []
+      },
+      {
+        "id": 58,
+        "self": "https://evan.ugent.be/api/v1/rel/22/13/files/58/",
+        "visibility": "public",
+        "file": "/data/media/guillaume_lobet.jpg",
+        "description": "",
+        "tags": []
+      }
+    ],
+    "rel_files": "https://evan.ugent.be/api/v1/rel/22/13/files/",
+    "self": "https://evan.ugent.be/api/v1/contents/13/",
+    "key": "speakers",
+    "value": "[placeholder for uploading speaker avatars; these can be added to the sessions]",
+    "config": {
+      "markdown": true,
+      "file_uploader": {
+        "label": "Upload speaker photos",
+        "accept": ".jpg, image/*",
+        "max_files": 99
+      }
+    }
+  },
+  {
+    "id": 48,
+    "files": [],
+    "rel_files": "https://evan.ugent.be/api/v1/rel/22/48/files/",
+    "self": "https://evan.ugent.be/api/v1/contents/48/",
+    "key": "venue.accommodation",
+    "value": "All these hotels are located at walking distance from the main venue, De Krook (Miriam Makebaplein 1, 9000 Gent):\n\n- NH Gent Belfort (from 170 EUR / night)\n- ibis Gent Centrum St. Baafs Kathedraal (from 127 EUR/night)\n- Novotel Gent Centrum Opera (from 98 EUR/night)\n- Marriott Hotel (from 173 EUR/night)\n- Hotel Monasterium PoortAckere (from 158 EUR/night)\n- Guesthouse PoortAckere (from 52 EUR/night)\n- Hostel Uppelink Ghent (from 27 EUR/night)",
+    "config": {
+      "markdown": true
+    }
+  },
+  {
+    "id": 49,
+    "files": [
+      {
+        "id": 77,
+        "self": "https://evan.ugent.be/api/v1/rel/22/49/files/77/",
+        "visibility": "public",
+        "file": "/data/media/plantcomp-krook-01.jpg",
+        "description": "",
+        "tags": []
+      },
+      {
+        "id": 78,
+        "self": "https://evan.ugent.be/api/v1/rel/22/49/files/78/",
+        "visibility": "public",
+        "file": "/data/media/plantcomp-krook-02.jpg",
+        "description": "",
+        "tags": []
+      }
+    ],
+    "rel_files": "https://evan.ugent.be/api/v1/rel/22/49/files/",
+    "self": "https://evan.ugent.be/api/v1/contents/49/",
+    "key": "venue.reach",
+    "value": "<h6 class=\"q-mt-none q-mb-lg\">How to reach the rooms</h6>\n\nPlantComp is organised in several meeting and conference rooms: _De blauwe vogel_, _Vos+Haas_, _De laatkomer_, and _De twistappel_. Since PlantComp starts before the public library opens, we have to use the side entrance (_Ingang activiteiten_). This entrance can easily be reached by coming from the Korianderstraat to the west of De Krook. If you arrive at the main entrance it is also easy to reach the side entrance by taking the stairs as indicated on the map below. There will also be indicative signs on the days of the conference.\n\n<div class=\"row q-col-gutter-md q-my-md\">\n<div class=\"col-12 col-md-6\"><img src=\"/data/media/plantcomp-krook-01.jpg\" class=\"full-width rounded-borders\"></div>\n<div class=\"col-12 col-md-6\"><img src=\"/data/media/plantcomp-krook-02.jpg\" class=\"full-width rounded-borders\"></div>\n</div>",
+    "config": {
+      "markdown": true,
+      "file_uploader": {
+        "label": "Upload photos",
+        "accept": ".jpg, image/*",
+        "max_files": 99
+      }
+    }
+  },
+  {
+    "id": 47,
+    "files": [],
+    "rel_files": "https://evan.ugent.be/api/v1/rel/22/47/files/",
+    "self": "https://evan.ugent.be/api/v1/contents/47/",
+    "key": "venue.transportation",
+    "value": "When arriving in Brussels Airport, please take a train to Gent-Sint-Pieters at the Airport Train Station. This is located below the terminal (basement level -1). There is one fast direct train from Brussels Airport to Gent-Sint-Pieters per hour. The journey takes about 1 hour. There is also a slower direct train (via Aalst-Alost) that takes 1.5 hours. If you cannot take the direct train, you can also take any train to Brussels Central Station and change there to a train that does go to Gent-Sint-Pieters directly. Train schedules can be found at [belgianrail.be](http://www.belgianrail.be/en).\n\nWhen arriving in Ghent, you can take tram 1 (goes every 6 minutes) or tram 24 (goes every 20 minutes) to the city center. The stop Korenmarkt is closest to the congress center where PlantComp 2022 takes place.\n\nAlternatively, you can take a taxi in front of Gent-Sint-Pieters station (down the slope on the left side when you exist the station). A taxi ride should cost around 15 EUR and takes appr. 15 minutes depending on traffic.\n\nIn case you arrive by car, it's easiest to park in Interparking Gent Zuid (Zuidparklaan, 9000 Gent), which is located just outside the low emission zone.  From there, De Kook is only 130m walking. A day ticket costs 16 EUR. Note that inside the inner ring, some cars are not allowed without a proper permit due to the low emission zone. More information is available on [the website of the city of Ghent](https://stad.gent/nl/mobiliteit-openbare-werken/lage-emissiezone).",
+    "config": {
+      "markdown": true
+    }
+  }
+]

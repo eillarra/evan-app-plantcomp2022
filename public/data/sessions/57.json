@@ -1,0 +1,26 @@
+{
+  "id": 57,
+  "files": [],
+  "rel_files": "https://evan.ugent.be/api/v1/rel/32/57/files/",
+  "self": "/data/sessions/57.json",
+  "subsessions": [],
+  "slug": "keynote-3-guillaume-lobet",
+  "start_at": "2022-10-11T15:00:00+02:00",
+  "end_at": "2022-10-11T16:00:00+02:00",
+  "code": null,
+  "title": "Keynote 3: Guillaume Lobet",
+  "description": "![](/data/media/guillaume_lobet.jpg) **Guillaume Lobet** is an Assistant Professor between the Forschungszentrum Jülich and the UCLouvain. The aim of Guillaume’s research is (i) to understand how various signals that carry information are interacting and being conveyed and integrated at the plant level and (ii) to amplify discrete physiological knowledge into functional plant processes. All of that using Functional Structural Plant Models. He his also passionate about Open Science and always tries to share his research outputs as widely as possible (see for instance [BotAlgorithme](http://www.botalgorithme.be).",
+  "program": "",
+  "max_attendees": 0,
+  "extra_attendees_fee": 0,
+  "is_private": false,
+  "is_social_event": false,
+  "extra_data": {
+    "committees": [],
+    "important_dates": []
+  },
+  "updated_at": "2025-02-03T08:57:35.429101+01:00",
+  "track": 16,
+  "room": null,
+  "topics": []
+}

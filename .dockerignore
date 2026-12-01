@@ -1,0 +1,14 @@
+.git
+.gitmodules
+**/.env
+**/.env.*
+.local
+legacy
+.tmp-*
+node_modules
+**/node_modules
+dist
+.quasar
+quasar.config.*.temporary.compiled*
+.DS_Store
+legacy

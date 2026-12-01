@@ -1,0 +1,26 @@
+{
+  "id": 62,
+  "files": [],
+  "rel_files": "https://evan.ugent.be/api/v1/rel/32/62/files/",
+  "self": "/data/sessions/62.json",
+  "subsessions": [],
+  "slug": "welcome",
+  "start_at": "2022-10-10T09:45:00+02:00",
+  "end_at": "2022-10-10T10:00:00+02:00",
+  "code": null,
+  "title": "Welcome",
+  "description": "",
+  "program": "",
+  "max_attendees": 0,
+  "extra_attendees_fee": 0,
+  "is_private": false,
+  "is_social_event": false,
+  "extra_data": {
+    "committees": [],
+    "important_dates": []
+  },
+  "updated_at": "2025-02-03T08:57:35.494507+01:00",
+  "track": null,
+  "room": null,
+  "topics": []
+}

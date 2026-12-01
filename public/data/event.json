@@ -1,0 +1,268 @@
+{
+  "files": [
+    {
+      "id": 2,
+      "self": "https://evan.ugent.be/api/v1/rel/20/4/files/2/",
+      "visibility": "public",
+      "file": "/data/media/template.docx",
+      "description": "",
+      "tags": []
+    }
+  ],
+  "rel_files": "https://evan.ugent.be/api/v1/rel/20/4/files/",
+  "self": "https://evan.ugent.be/api/v1/events/plantcomp2022/",
+  "url": "/e/plantcomp2022/",
+  "manage_url": "/e/plantcomp2022/manage/",
+  "country": {
+    "code": "BE",
+    "name": "Belgium"
+  },
+  "is_open_for_registration": false,
+  "is_active": false,
+  "is_closed": true,
+  "is_listed": true,
+  "tracks": [
+    {
+      "id": 16,
+      "slug": "keynotes",
+      "name": "Keynotes",
+      "position": 1
+    },
+    {
+      "id": 17,
+      "slug": "workshops",
+      "name": "Workshops",
+      "position": 2
+    },
+    {
+      "id": 18,
+      "slug": "flash-presentations",
+      "name": "Flash presentations",
+      "position": 3
+    }
+  ],
+  "topics": [],
+  "registration_url": null,
+  "registration_early_deadline": "2022-09-16T23:55:00+02:00",
+  "allows_invoices": true,
+  "allows_payments": true,
+  "is_open_for_abstract_submission": false,
+  "fees": [
+    {
+      "id": 8,
+      "is_sold_out": false,
+      "remaining_capacity": null,
+      "type": "student",
+      "online_only": false,
+      "early_value": 250,
+      "value": 275,
+      "onsite_value": null,
+      "notes": "Student (undergraduate and graduate)",
+      "config": {
+        "included_social_events": [
+          99,
+          51,
+          56,
+          101,
+          64,
+          100,
+          59
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "is_sold_out": false,
+      "remaining_capacity": null,
+      "type": "regular",
+      "online_only": false,
+      "early_value": 275,
+      "value": 300,
+      "onsite_value": null,
+      "notes": "Regular",
+      "config": {
+        "included_social_events": [
+          99,
+          51,
+          56,
+          101,
+          64,
+          100,
+          59
+        ]
+      }
+    }
+  ],
+  "modules": {
+    "payments": true,
+    "content": true,
+    "program": true,
+    "papers": true,
+    "communications": true
+  },
+  "dates_display": "October 10-11, 2022",
+  "sponsors": [
+    {
+      "id": 28,
+      "files": [
+        {
+          "id": 153,
+          "self": "https://evan.ugent.be/api/v1/rel/34/28/files/153/",
+          "visibility": "public",
+          "file": "/data/media/logo_ugent_en.svg",
+          "description": "",
+          "tags": []
+        }
+      ],
+      "name": "UGent",
+      "website": "https://www.ugent.be/",
+      "level": 0
+    },
+    {
+      "id": 30,
+      "files": [
+        {
+          "id": 154,
+          "self": "https://evan.ugent.be/api/v1/rel/34/30/files/154/",
+          "visibility": "public",
+          "file": "/data/media/ilvo.svg",
+          "description": "",
+          "tags": []
+        }
+      ],
+      "name": "ILVO",
+      "website": "https://ilvo.vlaanderen.be/en/",
+      "level": 1
+    },
+    {
+      "id": 27,
+      "files": [
+        {
+          "id": 152,
+          "self": "https://evan.ugent.be/api/v1/rel/34/27/files/152/",
+          "visibility": "public",
+          "file": "/data/media/imec-logo.svg",
+          "description": "",
+          "tags": []
+        }
+      ],
+      "name": "imec",
+      "website": "https://www.imec-int.com/en",
+      "level": 1
+    },
+    {
+      "id": 31,
+      "files": [
+        {
+          "id": 155,
+          "self": "https://evan.ugent.be/api/v1/rel/34/31/files/155/",
+          "visibility": "public",
+          "file": "/data/media/oneplanet.png",
+          "description": "",
+          "tags": []
+        }
+      ],
+      "name": "OnePlanet Research Center",
+      "website": "https://oneplanetresearch.nl/",
+      "level": 1
+    }
+  ],
+  "venues": [
+    {
+      "id": 26,
+      "rooms": [],
+      "is_main": true,
+      "name": "De Krook",
+      "city": "Ghent",
+      "presentation": "De Krook is a library and media center in Ghent. It is an initiative of the city of Ghent, Ghent University and IMEC, and describes itself as \"a place of inspiration for knowledge, culture and innovation\" in the city. The library opened its doors on 10 March 2017, though construction was not fully completed until a year later. Its name refers to the curve (\"krook\") of the river Scheldt that wraps around the northern and eastern sides of the site, and to its district, the Waalse Krook.",
+      "website": "https://dekrook.be/",
+      "google_place_id": ""
+    },
+    {
+      "id": 22,
+      "rooms": [],
+      "is_main": false,
+      "name": "Alix",
+      "city": "Ghent",
+      "presentation": "",
+      "website": "https://alixtablejardin.be/eng/restaurant",
+      "google_place_id": ""
+    }
+  ],
+  "registration_configuration": {
+    "fee_selection": null,
+    "form_fields": [],
+    "accompanying_persons": true,
+    "program_session_selection": false
+  },
+  "is_virtual": false,
+  "code": "plantcomp2022",
+  "name": "PlantComp 2022",
+  "full_name": "Workshop on plant sensing and computing",
+  "city": "Ghent",
+  "presentation": "Plants grow in an ever-changing environment. Consequently, their performance strongly depends upon their ability to dynamically adapt their physiology to the altered environmental conditions. However, research is only just unravelling these response dynamics through improved sensing, phenotyping and modelling efforts.\n\nPlantComp will bring together young researchers in plant physiology, sensing and modelling. Due to the increased specialisation in these fields, researchers are often unaware of novel technologies from other fields. PlantComp is set up to bridge this gap and to facilitate a cross-pollination among these fields in plant sciences and to advance towards increased interdisciplinary research. Only combined efforts in phenotyping, sensing and modelling will enable us to uncover these dynamic plant aspects.\n\nDuring this two-day event, PlantComp will bring together young researchers within the field of plant physiology, sensing and modelling in a single-track setting with plenary keynotes, comprehensive poster sessions and broadening introductory workshops.\n \nPlantComp 2022 will take place at De Krook in Ghent, located in the heart of the city next to the Scheldt. This is a multi-purpose building, housing a public library, offices, a cafe and research facilities from Ghent University and imec. The venue is within walking distance of the historical centre of Ghent, with a 1,000-year-old fortress (Gravensteen), medieval towers (Sint -Niklaaskerk, Belfort and Sint Baafskathedraal) and the most beautiful double row of houses on opposing river sides in Europe​, all within walking distance from one another.\n\nResearchers are encouraged to [submit an extended abstract](https://plantcomp.ugent.be/#/abstract-submission/). These abstracts will be evaluated by two reviewers on their relevance, presentation, contents, approach and overall quality before acceptance. All participants are encouraged to extend their abstract to a full paper for publication in [Frontiers in Plant Science](https://plantcomp.ugent.be/#/frontiers/).",
+  "website": "https://plantcomp.ugent.be/",
+  "hashtag": "PlantComp",
+  "start_date": "2022-10-10",
+  "end_date": "2022-10-11",
+  "registration_start_date": "2022-08-17",
+  "registration_deadline": "2022-10-07T15:00:00+02:00",
+  "registration_onsite_deadline": null,
+  "social_event_bundle_fee": 0,
+  "email": "",
+  "registration_audience": "public",
+  "listing_status": "listed",
+  "listing_decided_at": null,
+  "decline_reason": "",
+  "registration_config": {
+    "fee_selection": null
+  },
+  "extra_data": {
+    "important_dates": [
+      {
+        "aoe": true,
+        "label": "Submission deadline of extended abstracts",
+        "format": "date",
+        "end_date": null,
+        "start_date": "2022-07-15"
+      },
+      {
+        "aoe": true,
+        "label": "Notification of acceptance & start registrations",
+        "format": "date",
+        "end_date": null,
+        "start_date": "2022-08-31"
+      },
+      {
+        "aoe": true,
+        "label": "Early bird registration deadline",
+        "format": "date",
+        "end_date": null,
+        "start_date": "2022-09-16"
+      },
+      {
+        "aoe": true,
+        "label": "Deadline registration",
+        "format": "date",
+        "end_date": null,
+        "start_date": "2022-09-30"
+      },
+      {
+        "aoe": true,
+        "label": "Workshop on plant sensing and computing",
+        "format": "range",
+        "end_date": "2022-10-11",
+        "start_date": "2022-10-10"
+      },
+      {
+        "aoe": true,
+        "label": "Special issue Frontiers in Plant Science deadline",
+        "format": "month",
+        "end_date": null,
+        "start_date": "2023-03-31"
+      }
+    ]
+  },
+  "registrations_count": 46,
+  "listing_decided_by": null
+}

@@ -1,0 +1,26 @@
+{
+  "id": 60,
+  "files": [],
+  "rel_files": "https://evan.ugent.be/api/v1/rel/32/60/files/",
+  "self": "/data/sessions/60.json",
+  "subsessions": [],
+  "slug": "workshop-3-functional-structural-plant-models",
+  "start_at": "2022-10-11T09:30:00+02:00",
+  "end_at": "2022-10-11T12:00:00+02:00",
+  "code": null,
+  "title": "Workshop 3: Functional-Structural Plant Models",
+  "description": "_Organisers: Guillaume Lobet & Tom De Swaef_\n\nPlant growth and development is largely affected by their environment such as incident light, temperature and water, and to management interventions such as irrigation, fertilizer application and mowing. Plants respond to these external drivers by adjusting their physiological functions and plant architecture. The complex interaction between different physiological mechanisms can be studied with functional-structural plant models (FSPM). FSPM models connect the three-dimensional (3D) plant structure to physiological functions.\n\nIn this workshop, we will explore the basics of FSPM models and develop a simple FSPM model from scratch using the dedicated platform GroIMP, and make your own virtual plant grow in 3D. You can the instructions and example code for this workshop on [GitHub](https://github.com/guillaumelobet/plantcomp).",
+  "program": "",
+  "max_attendees": 0,
+  "extra_attendees_fee": 0,
+  "is_private": false,
+  "is_social_event": false,
+  "extra_data": {
+    "committees": [],
+    "important_dates": []
+  },
+  "updated_at": "2025-02-03T08:57:35.470502+01:00",
+  "track": 17,
+  "room": null,
+  "topics": []
+}

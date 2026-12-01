@@ -1,0 +1,16 @@
+{
+  "extends": "./.quasar/tsconfig.json",
+  "compilerOptions": {
+    "strict": true,
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "paths": {
+      "@/*": ["./src/*"],
+      "@evan/*": ["./evan-kit/src/*"],
+      "#q-app": ["./node_modules/@quasar/app-vite/types/index.d.ts"],
+      "#q-app/client": ["./node_modules/@quasar/app-vite/exports/client/client.d.ts"]
+    }
+  },
+  "include": ["./src/**/*", "./evan-kit/src/**/*"],
+  "exclude": ["./dist", "./node_modules", "./deploy", "./public", "./legacy"]
+}

@@ -1,0 +1,26 @@
+{
+  "id": 99,
+  "files": [],
+  "rel_files": "https://evan.ugent.be/api/v1/rel/32/99/files/",
+  "self": "/data/sessions/99.json",
+  "subsessions": [],
+  "slug": "coffee-break",
+  "start_at": "2022-10-10T11:00:00+02:00",
+  "end_at": "2022-10-10T11:30:00+02:00",
+  "code": null,
+  "title": "Coffee break",
+  "description": "",
+  "program": "",
+  "max_attendees": 0,
+  "extra_attendees_fee": 0,
+  "is_private": false,
+  "is_social_event": true,
+  "extra_data": {
+    "committees": [],
+    "important_dates": []
+  },
+  "updated_at": "2025-02-03T08:57:35.678371+01:00",
+  "track": null,
+  "room": null,
+  "topics": []
+}

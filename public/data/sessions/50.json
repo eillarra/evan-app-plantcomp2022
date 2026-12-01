@@ -1,0 +1,26 @@
+{
+  "id": 50,
+  "files": [],
+  "rel_files": "https://evan.ugent.be/api/v1/rel/32/50/files/",
+  "self": "/data/sessions/50.json",
+  "subsessions": [],
+  "slug": "keynote-1-leo-marcelis",
+  "start_at": "2022-10-10T10:00:00+02:00",
+  "end_at": "2022-10-10T12:00:00+02:00",
+  "code": null,
+  "title": "Keynote 1: Leo Marcelis",
+  "description": "![](/data/media/leo.jpg) **Leo Marcelis** is a Professor of Horticulture and Product Physiology. He is leading the chair group Horticulture and Product Physiology at Wageningen University, The Netherlands. This group focuses on research and education on crop production in greenhouses and vertical farms as well as post-harvest quality of the harvested produce. Leo has a vast experience in research on growth and functioning of horticultural plants grown in greenhouses and vertical farms. His main expertise is on physiology, growth and product formation of plants and plant organs. In particular fluxes of assimilates, water and nutrients in the plant, sink/source interactions and partitioning among plant organs in response to environmental growth conditions are subject of study. He combines experimental research, with simulation modelling and novel-plant monitoring tools. His research contributes to sustainable horticultural production while improving crop production and quality; this includes saving of energy, efficient use of (LED)light, efficient use of water and nutrients. He has been leading many national and international research programmes on greenhouses and vertical farms in cooperation with private companies and research organisations.",
+  "program": "",
+  "max_attendees": 0,
+  "extra_attendees_fee": 0,
+  "is_private": false,
+  "is_social_event": false,
+  "extra_data": {
+    "committees": [],
+    "important_dates": []
+  },
+  "updated_at": "2025-02-03T08:57:35.382532+01:00",
+  "track": 16,
+  "room": null,
+  "topics": []
+}
